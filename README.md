@@ -45,6 +45,22 @@ npm install       # push 전 검증 훅 켜기 (kibo-ktop 의 yarn install 과 �
 npm run dev       # http://localhost:3000 에서 퍼블리싱 인덱스 · 릴리즈 노트 확인
 ```
 
+## 작업 흐름 연습 (Claude Code 프롬프트로)
+
+kibo-ktop 에서 작업을 마친 뒤 Claude Code 와 주고받는 순서 그대로입니다. 화면에서 단계별 프롬프트 · 확인할 것을 보려면
+`npm run dev` → http://localhost:3000/publishing-tools/release-workflow.html
+
+1. 작업 — "○○ 바꿔 줘. 커밋 · 푸시는 하지 마"
+2. 릴리즈 노트 + 미리보기 — "커밋 푸시하지 말고 릴리즈 노트 작성하고 프리뷰 화면 보여 줘" (`npm run preview`)
+   → `git status` 에 작업하지 않은 파일 2개(`src/content/release-notes*.json`)가 생김 = 미리보기 결과
+3. 확정 → 미리보기 지우기 — "릴리즈 노트 확정. 프리뷰 때문에 생긴 변경은 지워 줘" (`npm run preview:clean`)
+4. 커밋 · 푸시 — 작업 커밋 → 커밋 링크를 카드에 채움 → 카드 커밋
+5. 최종 확인 — "커밋 링크 잘 들어갔는지 프리뷰 화면 다시 보여 줘" → 링크 확인 → 다시 지우기
+6. main 머지 — "work 를 main 에 머지해 줘"
+
+미리보기를 지우지 않고 커밋했다면 push 가 `❌ 미리보기 결과가 커밋에 들어갔습니다` 로 막힙니다. Claude Code 에
+"프리뷰 결과가 커밋에 들어갔어. 기록을 지우거나 강제 푸시하지 말고, main 기준으로 되돌리는 커밋을 만들어서 푸시해 줘" 라고 합니다.
+
 ## 연습 1 — 기본 릴리스 한 바퀴
 
 1. 작업 브랜치로 이동
@@ -123,11 +139,13 @@ npm run dev       # http://localhost:3000 에서 퍼블리싱 인덱스 · 릴�
 1. main 의 릴리스 후 work 에 main 을 가져오지 않은 채로 다시 초안을 쓰고 main 에 머지해 본다.
 2. `RELEASE_NOTES_DRAFT.md` 충돌이 나면 **내가 새로 쓴 카드만 남기고** 저장 → `git add` → `git commit`.
 
-## 올리기 전에 결과 미리 보기 (로컬)
+## 전달본까지 미리 보기 (로컬)
+
+릴리즈 노트만 보려면 위의 `npm run preview` 를 씁니다. 개발자가 받을 전달본까지 보려면:
 
 ```bash
-npm run preview:release                                 # 지금 초안 그대로
-npm run preview:release -- --sample                     # 카드 종류별 예시를 붙여서
+npm run preview:handoff                                 # 지금 초안 그대로
+npm run preview:handoff -- --sample                     # 카드 종류별 예시를 붙여서
 node scripts/serve.mjs .preview/repo/src                 # 릴리즈 노트가 붙은 퍼블리싱 인덱스
 node scripts/serve.mjs .preview/frontend-handoff/src     # 전달본
 ```

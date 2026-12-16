@@ -3,6 +3,7 @@
 // 대신 무엇이 빠질지 경고로만 알려 준다(⚠️ 줄). 막는 것은 생성 파일 · handoff 표식 · 화면 HTML 오류뿐이다.
 import {existsSync, readFileSync, readdirSync} from 'node:fs'
 import {join} from 'node:path'
+import {execFileSync} from 'node:child_process'
 import {HANDOFF_MODES, parseDraftChanges, stripComments} from './release-draft-parser.mjs'
 
 const errors = []
@@ -21,6 +22,32 @@ for (const path of [
     } catch (error) {
         fail(`${path} 가 올바른 JSON 이 아닙니다 — 생성 파일은 손으로 고치지 않습니다. (${error.message})`)
     }
+}
+
+// 1-1) 미리보기 결과(npm run preview)가 남았는지 — 미리보기 줄에는 pending 표시가 붙는다.
+const notices = []
+const PREVIEW_FILES = ['src/content/release-notes.generated.json', 'src/content/release-notes-archive.generated.json']
+const hasPreview = (text) => {
+    try {
+        return JSON.parse(text).releases.some((release) => release.pending)
+    } catch {
+        return false
+    }
+}
+const committedPreview = PREVIEW_FILES.filter((path) => {
+    try {
+        return hasPreview(execFileSync('git', ['show', `HEAD:${path}`], {encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore']}))
+    } catch {
+        return false
+    }
+})
+if (committedPreview.length > 0) {
+    const message = `미리보기 결과가 커밋에 들어갔습니다(${committedPreview.join(', ')}). npm run preview:clean → git add → git commit → git push 로 되돌리세요.`
+    // Actions(main)에서는 릴리스가 미리보기 줄을 걸러내므로 막지 않는다. 내 컴퓨터의 push 만 막는다.
+    if (process.env.GITHUB_ACTIONS === 'true') notices.push(message)
+    else fail(message)
+} else if (PREVIEW_FILES.some((path) => hasPreview(readFileSync(path, 'utf8')))) {
+    notices.push('미리보기 결과가 아직 남아 있습니다(커밋은 안 됨). 확인이 끝났으면 npm run preview:clean 으로 지우세요.')
 }
 
 // 2) 릴리즈노트 초안 형식
@@ -59,6 +86,10 @@ for (const change of parseDraftChanges(draft)) {
     const detail = (labels) => change.details.find(({label}) => labels.includes(label))?.value ?? ''
     if (!/\]\(https:\/\/github\.com\/[^)\s]+\/commit\/[0-9a-f]{7,40}\)/.test(detail(['커밋'])))
         warn(`카드 "${change.title}" 에 "- 커밋: [변경사항 보기](https://github.com/…/commit/<커밋 값>)" 링크가 없습니다.`)
+    for (const {label, value} of change.details) {
+        if (!['확인 화면', '영향 화면', '커밋', 'GitHub Diff', 'Diff 링크'].includes(label) && /\]\([^)\s]+\)/.test(value))
+            warn(`카드 "${change.title}" 의 "${label}" 에 링크가 있습니다. 링크는 확인 화면 · 커밋 줄에만 두고, ${label} 에는 작업 설명 글자만 씁니다.`)
+    }
     const screenLabel = change.mode === 'delete' ? '영향 화면' : '확인 화면'
     if (!INTERNAL_LINK.test(detail(['확인 화면', '영향 화면'])))
         warn(`카드 "${change.title}" 에 "- ${screenLabel}: [화면 이름](/pages/…)" 링크가 없습니다.`)
@@ -95,6 +126,8 @@ for (const file of readdirSync('src/pages').filter((name) => name.endsWith('.htm
     if (!/<html lang="ko">/.test(html)) fail(`src/pages/${file} — <html lang="ko"> 가 필요합니다.`)
     if (!/<title>[^<]+<\/title>/.test(html)) fail(`src/pages/${file} — <title> 이 비어 있습니다.`)
 }
+
+if (notices.length > 0) console.warn(`⚠️  미리보기\n${notices.map((message) => `  - ${message}`).join('\n')}`)
 
 if (warnings.length > 0) {
     console.warn(
