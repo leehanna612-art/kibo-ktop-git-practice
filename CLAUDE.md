@@ -9,9 +9,10 @@ kibo-ktop 의 작업 흐름(work → main, 릴리즈 노트, frontend-handoff)�
 | --- | --- |
 | "커밋 푸시하지 말고 릴리즈 노트 작성하고 프리뷰 보여 줘" | `RELEASE_NOTES_DRAFT.md` 에 카드를 쓴다(아래 규칙). 커밋 링크 자리는 `<커밋 후 채움>` 으로 둔다. `npm run preview` 를 실행하고 http://localhost:3000 을 보여 준다. 미리보기 결과 파일 2개가 `git status` 에 생겼다고 알려 준다. 커밋 · 푸시하지 않는다. |
 | "카드 … 고치고 프리뷰 다시 보여 줘" | 초안을 고치고 `npm run preview` 를 다시 실행한다. |
+| "작업한 파일이랑 릴리즈 카드가 1대1로 맞는지 체크해 줘" | `npm run check:cards` 결과를 그대로 보여 준다. ❌ 가 있으면 무엇을 고칠지(빠진 카드 추가 · 대상 경로 오타) 짧게 말한다. 비교에서 빼는 것: frontend-handoff 로 전달되지 않는 파일, 원본 전용 구간만 고친 파일, 프리뷰 결과. |
 | "릴리즈 노트 확정, 프리뷰 변경 지워 줘" | `npm run preview:clean`. `git status` 에 작업 파일과 초안만 남았는지 보여 준다. |
 | "커밋 푸시해 줘" | 미리보기 결과가 남아 있으면 먼저 `npm run preview:clean`. 작업 파일을 카드 단위로 커밋 → push → `git log -1 --format=%H` 로 카드의 `- 커밋:` 링크를 채움 → `docs(release-notes): … 카드 추가 · 커밋 링크 연결` 로 초안만 커밋 → push. |
-| "커밋 링크 최종 확인하게 프리뷰 다시 보여 줘" | `npm run preview` → 화면을 보여 주고, 카드마다 커밋 링크와 확인 화면 링크가 있는지 함께 확인한다. 확인이 끝났다고 하면 `npm run preview:clean`. |
+| "커밋 링크 최종 확인하게 프리뷰 다시 보여 줘" | `npm run preview` → 화면을 보여 주고, 카드마다 커밋 링크와 확인 화면 링크가 있는지 함께 확인한다. `npm run check:cards` 도 다시 돌려 1:1 인지 알려 준다. 확인이 끝났다고 하면 `npm run preview:clean`. |
 | "work 를 main 에 머지해 줘" | 미리보기 결과가 남아 있지 않은지 확인 → `git switch main` → `git pull` → `git merge --no-ff work -m "chore: work 공유 (…)"` → `git push origin main` → Actions `Release main` 결과 확인 → `git pull` → `git switch work` → `git merge main` → `git push`. |
 | "프리뷰 결과가 커밋에 들어갔어 …" | **reset · push --force 금지.** `npm run preview:clean` → `git add src/content/release-notes.generated.json src/content/release-notes-archive.generated.json` → `git commit -m "chore(release-notes): 미리보기 결과 되돌림"` → `git push`. |
 

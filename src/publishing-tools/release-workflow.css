@@ -1,0 +1,143 @@
+/* 작업 흐름 연습 화면 전용 — src/publishing-tools 는 frontend-handoff 로 전달되지 않는다. */
+.wf {
+    --wf-prompt: #4f46e5;
+    --wf-prompt-bg: #eef2ff;
+    --wf-mine: #2563eb;
+    --wf-mine-bg: #eff6ff;
+    --wf-preview: #b45309;
+    --wf-preview-bg: #fef3c7;
+    --wf-ok: #15803d;
+    --wf-bad: #b91c1c;
+    font-size: 16px;
+    line-height: 1.7;
+}
+.wf main { max-width: none; margin: 0; padding: 0; }
+.wf-wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+/* 머리 */
+.wf-hero { background: #fff; border-bottom: 1px solid var(--line); padding: 40px 0 28px; }
+.wf-out { display: inline-block; margin: 0 0 12px; padding: 2px 10px; border-radius: 99px; background: #fee2e2; color: var(--wf-bad); font-size: 12px; font-weight: 600; }
+.wf-hero h1 { font-size: 30px; letter-spacing: -0.02em; }
+.wf-lead { margin: 6px 0 20px; font-size: 17px; color: #374151; }
+.wf-howto { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 0; padding: 0; list-style: none; counter-reset: howto; }
+.wf-howto li { display: flex; align-items: center; gap: 4px; counter-increment: howto; color: #374151; }
+.wf-howto li::before { content: counter(howto); display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 6px; border-radius: 50%; background: #e5e7eb; font-size: 12px; font-weight: 700; }
+.wf-chip { padding: 1px 8px; border-radius: 6px; font-size: 13px; font-weight: 700; }
+.prompt-chip { background: var(--wf-prompt-bg); color: var(--wf-prompt); }
+.check-chip { background: #dcfce7; color: var(--wf-ok); }
+.git-chip { background: #f3f4f6; color: #374151; font-family: ui-monospace, monospace; }
+
+/* 두 칸: 왼쪽 단계 목록 · 오른쪽 내용 */
+.wf-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 40px; padding-top: 32px; padding-bottom: 80px; }
+.wf-nav { position: sticky; top: 24px; align-self: start; }
+.wf-nav-title { margin: 0 0 8px; font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: 0.08em; }
+.wf-nav ol { margin: 0; padding: 0; list-style: none; border-left: 2px solid var(--line); }
+.wf-nav a { display: flex; align-items: center; gap: 10px; margin-left: -2px; padding: 7px 10px; border-left: 2px solid transparent; color: #374151; font-size: 14px; text-decoration: none; }
+.wf-nav a b { display: inline-grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 50%; background: #e5e7eb; font-size: 12px; }
+.wf-nav a:hover { color: var(--primary); }
+.wf-nav a[aria-current] { border-left-color: var(--primary); color: var(--primary); font-weight: 700; }
+.wf-nav a[aria-current] b { background: var(--primary); color: #fff; }
+.wf-nav a.is-done b { background: var(--wf-ok); color: #fff; }
+.wf-nav a.is-done b::after { content: ''; }
+.wf-nav .is-fix { margin-top: 8px; }
+.wf-nav .is-fix a b { background: #fee2e2; color: var(--wf-bad); }
+.wf-progress { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 16px 0 0; padding: 10px 12px; border-radius: 8px; background: #fff; border: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.wf-progress b { color: var(--text); }
+.wf-progress button, .wf-prompt button { border: 1px solid var(--line); border-radius: 6px; background: #fff; padding: 3px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+.wf-progress button:hover, .wf-prompt button:hover { border-color: var(--primary); color: var(--primary); }
+
+/* 단계 카드 */
+.wf-step { margin: 0 0 24px; padding: 28px 30px; border: 1px solid var(--line); border-radius: 14px; background: #fff; scroll-margin-top: 24px; }
+.wf-step > header { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 18px; }
+.wf-no { display: inline-grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 18px; }
+.wf-step.is-done .wf-no { background: var(--wf-ok); }
+.wf-step h2 { margin: 4px 0 2px; font-size: 21px; letter-spacing: -0.01em; }
+.wf-step > header p { margin: 0; color: var(--muted); }
+.wf-step h3 { margin: 0 0 10px; font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: 0.02em; }
+
+/* 프롬프트 */
+.wf-prompt { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; padding: 14px 16px 14px 18px; border-radius: 10px; background: var(--wf-prompt-bg); border-left: 4px solid var(--wf-prompt); font-size: 17px; font-weight: 600; color: #1e1b4b; }
+.wf-prompt > span { flex: 1; }
+.wf-prompt > span::before { content: '프롬프트'; display: block; margin-bottom: 2px; font-size: 11px; font-weight: 700; color: var(--wf-prompt); letter-spacing: 0.04em; }
+.wf-prompt button { flex: none; background: var(--wf-prompt); border-color: var(--wf-prompt); color: #fff; font-weight: 600; }
+.wf-prompt button:hover { background: #4338ca; color: #fff; }
+.wf-more { margin: 4px 0 8px; font-size: 14px; color: var(--muted); }
+
+/* 확인할 것 · git status 두 칸 */
+.wf-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px; margin-bottom: 14px; }
+.wf-check, .wf-git { padding: 16px 18px; border-radius: 10px; }
+.wf-check { background: #f9fafb; border: 1px solid var(--line); }
+.wf-check label { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; cursor: pointer; }
+.wf-check label + label { border-top: 1px dashed var(--line); }
+.wf-check input { flex: none; width: 18px; height: 18px; margin: 4px 0 0; accent-color: var(--wf-ok); }
+.wf-check input:checked + span { color: var(--muted); text-decoration: line-through; text-decoration-color: #9ca3af; }
+.wf-ok { margin: 10px 0 0; padding: 8px 12px; border-radius: 8px; background: #ecfdf5; color: #065f46; font-size: 14px; }
+.wf-git { background: #111827; color: #e5e7eb; }
+.wf-git h3 { color: #9ca3af; font-family: ui-monospace, monospace; }
+.git-file { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 6px; padding: 6px 10px; border-radius: 6px; font-size: 13px; }
+.git-file code { overflow-wrap: anywhere; background: none; padding: 0; color: inherit; font-size: 13px; }
+.git-file code::before { content: 'M  '; opacity: 0.6; }
+.git-file span { flex: none; padding: 1px 8px; border-radius: 99px; font-size: 11px; font-weight: 700; }
+.git-file.mine { background: rgba(59, 130, 246, 0.15); color: #bfdbfe; }
+.git-file.mine span { background: var(--wf-mine); color: #fff; }
+.git-file.preview { background: rgba(245, 158, 11, 0.18); color: #fde68a; }
+.git-file.preview span { background: #f59e0b; color: #451a03; }
+.git-clean { margin: 0; color: #86efac; font-family: ui-monospace, monospace; font-size: 13px; }
+.git-clean::before { content: '✓ '; }
+.git-note { margin: 10px 0 0; color: #d1d5db; font-size: 14px; line-height: 1.6; }
+.git-note strong { color: #fde68a; }
+.fix-row { display: flex; flex-direction: column; gap: 4px; margin: 0 0 12px; font-size: 14px; color: #e5e7eb; }
+.wf-git .res.bad { align-self: flex-start; }
+
+/* 결과 표시 */
+.res { display: inline-block; padding: 0 6px; border-radius: 4px; font-weight: 700; font-size: 14px; }
+.res.ok { background: #dcfce7; color: var(--wf-ok); }
+.res.bad { background: #fee2e2; color: var(--wf-bad); }
+.res.warn { background: #fef3c7; color: var(--wf-preview); }
+
+/* 왜 확인하나요 */
+.wf-why { margin: 0 0 16px; padding: 18px 20px; border-radius: 10px; background: #fffbeb; border: 1px solid #fcd34d; }
+.wf-why h3 { color: #92400e; }
+.wf-why > p { margin: 0 0 14px; }
+.wf-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.wf-compare > div { padding: 12px 14px; border-radius: 8px; background: #fff; }
+.wf-compare h4 { margin: 0 0 6px; font-size: 14px; }
+.wf-compare .in h4 { color: var(--wf-ok); }
+.wf-compare .in h4::before { content: '✔ '; }
+.wf-compare .out h4 { color: var(--wf-bad); }
+.wf-compare .out h4::before { content: '✕ '; }
+.wf-compare p { margin: 0 0 6px; font-weight: 600; font-size: 14px; }
+.wf-compare .eg { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
+
+/* 5단계 순서 */
+.wf-order { margin: 0 0 18px; padding: 0; list-style: none; counter-reset: order; display: grid; gap: 8px; }
+.wf-order li { counter-increment: order; display: grid; grid-template-columns: 28px 1fr; column-gap: 10px; align-items: baseline; padding: 10px 14px; border-radius: 8px; background: #f9fafb; border: 1px solid var(--line); }
+.wf-order li::before { content: counter(order); grid-row: span 2; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #e5e7eb; font-size: 12px; font-weight: 700; }
+.wf-order code, .wf-order span { font-size: 13px; color: var(--muted); }
+
+/* 실행되는 명령 (접어 둠) */
+.wf-cmd { margin-top: 4px; font-size: 13px; color: var(--muted); }
+.wf-cmd summary { cursor: pointer; width: fit-content; }
+.wf-cmd[open] summary { margin-bottom: 8px; }
+.wf-cmd code, .wf-cmd span { display: inline-block; margin: 0 6px 6px 0; }
+.wf-cmd code { padding: 2px 8px; border-radius: 6px; background: #f3f4f6; color: #374151; }
+
+/* 실수했을 때 */
+.wf-step.is-fix { border-color: #fca5a5; }
+.wf-step.is-fix .wf-no { background: var(--wf-bad); }
+.wf-alert { margin: 0 0 14px; padding: 10px 14px; border-radius: 8px; background: #111827; color: #fca5a5; font-family: ui-monospace, monospace; font-size: 14px; }
+.wf-back { margin-top: 8px; }
+
+/* 좁은 화면 */
+@media (max-width: 900px) {
+    .wf-layout { grid-template-columns: 1fr; gap: 16px; }
+    .wf-nav { position: static; }
+    .wf-nav ol { display: flex; flex-wrap: wrap; gap: 6px; border-left: 0; }
+    .wf-nav a { margin: 0; padding: 4px 10px 4px 4px; border: 1px solid var(--line); border-radius: 99px; background: #fff; font-size: 13px; }
+    .wf-nav a[aria-current] { border-color: var(--primary); }
+    .wf-nav .is-fix { margin-top: 0; }
+    .wf-grid, .wf-compare { grid-template-columns: 1fr; }
+    .wf-step { padding: 20px 18px; }
+    .wf-prompt { flex-direction: column; align-items: stretch; font-size: 16px; }
+    .wf-prompt button { align-self: flex-end; }
+}

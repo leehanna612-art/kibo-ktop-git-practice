@@ -11,6 +11,7 @@
         "frontend-handoff": "node scripts/build-frontend-handoff.mjs",
         "preview": "node scripts/release-preview.mjs",
         "preview:clean": "node scripts/release-preview.mjs --clean",
+        "check:cards": "node scripts/check-cards.mjs",
         "preview:handoff": "node scripts/preview-release.mjs"
     }
 }
