@@ -1,0 +1,131 @@
+# kibo-ktop 깃 연습 저장소
+
+kibo-ktop 과 **같은 작업 시스템**(main/work 깃플로우 · 릴리즈 노트 · GitHub Actions 자동 릴리스 · frontend-handoff)을
+실제 프로젝트를 건드리지 않고 연습하는 저장소입니다. 화면은 단순한 HTML 이라 설치할 것이 없습니다(Node 만 있으면 됩니다).
+
+## 한눈에 보는 흐름
+
+```
+ work 에서 작업·커밋·push            main 에 머지·push                    GitHub Actions (자동)
+ ───────────────────────        ──────────────────────        ─────────────────────────────────────────
+ 화면 수정                      git merge --no-ff work          ① 검증 (scripts/verify.mjs)
+ RELEASE_NOTES_DRAFT.md 작성 ─▶ git push origin main     ─▶     ② 다음 버전 계산 (v0.0.1 → v0.0.2 …)
+ (push 때 검증 자동 실행)                                        ③ 릴리즈 노트 생성 + 초안 비우기
+                                                                ④ chore(release): vX.Y.Z 커밋 + 태그
+                                                                ⑤ frontend-handoff 전달본 생성·검사
+                                                                ⑥ main · 태그 push
+                                                                ⑦ frontend-handoff 브랜치에 publish
+```
+
+| 브랜치             | 역할                                                     | 누가 커밋?               |
+| ------------------ | -------------------------------------------------------- | ------------------------ |
+| `work`             | 평소 작업하는 곳                                         | 나                       |
+| `main`             | 공유(릴리스)하는 곳. `work` 머지로만 갱신                | 머지만 / 릴리스 커밋은 봇 |
+| `frontend-handoff` | 개발자에게 넘기는 전달본. **직접 만들지 않음**           | GitHub Actions 봇        |
+
+## 처음 한 번
+
+```bash
+npm run setup     # push 전 검증 훅 켜기
+npm run dev       # http://localhost:3000 에서 퍼블리싱 인덱스 · 릴리즈 노트 확인
+```
+
+## 연습 1 — 기본 릴리스 한 바퀴
+
+1. 작업 브랜치로 이동
+
+    ```bash
+    git switch work
+    git pull
+    ```
+
+2. `src/pages/main.html` 의 안내 문구를 바꾼다.
+3. `RELEASE_NOTES_DRAFT.md` 의 주석(`<!-- -->`) **아래**에 카드를 쓴다.
+
+    ```md
+    # 작업: 메인 화면 안내 문구 수정
+    - 작업 성격: 문구 수정 / 검토: 가볍게 — 문장 한 줄만 바뀜
+
+    ## [Diff 확인]
+
+    ### 메인 화면 안내 문구 수정
+    - 대상: src/pages/main.html
+    - 변경: 첫 화면 안내 문구 교체
+    - 결과: '환영합니다' → '기술평가를 시작해 보세요'
+    ```
+
+4. 커밋하고 push (push 때 검증이 돌고, 형식이 틀리면 push 가 막힌다)
+
+    ```bash
+    git add src/pages/main.html RELEASE_NOTES_DRAFT.md
+    git commit -m "fix(main): 메인 화면 안내 문구 수정"
+    git push
+    ```
+
+5. 공유 — main 에 머지하고 push
+
+    ```bash
+    git switch main
+    git pull
+    git merge --no-ff work -m "chore: work 공유 (메인 문구 수정)"
+    git push origin main
+    git switch work
+    ```
+
+6. GitHub 저장소의 **Actions** 탭에서 `Release main` 이 도는 것을 본다. 끝나면:
+    - **Tags** 에 새 버전(`v0.0.x`)이 생긴다.
+    - `main` 에 `chore(release): v0.0.x` 커밋이 생기고 `RELEASE_NOTES_DRAFT.md` 는 빈 양식으로 돌아가 있다.
+    - `frontend-handoff` 브랜치의 README 버전 이력 맨 위에 이번 버전이 추가된다.
+
+7. **중요** — 봇이 main 에 커밋했으므로 work 에도 가져온다(안 하면 다음 머지 때 초안이 충돌한다).
+
+    ```bash
+    git switch main && git pull
+    git switch work && git merge main && git push
+    ```
+
+## 연습 2 — 카드 종류 모두 써 보기
+
+| 구분자          | 언제                                           | 필요한 줄                           |
+| --------------- | ---------------------------------------------- | ----------------------------------- |
+| `## [Diff 확인]` | 기존 파일 일부 수정 — 개발자가 diff 를 보고 반영 | `- 대상:` `- 변경:` `- 결과:` `- 커밋:` |
+| `## [신규 추가]` | 새 파일 추가                                   | `- 대상:` `- 적용: 신규 파일 추가`    |
+| `## [덮어쓰기]`  | 가이드 등 통째로 교체해도 되는 파일            | `- 대상:` `- 적용: 지정한 파일만 교체` |
+| `## [삭제]`      | 지워야 하는 파일·화면                          | `- 대상:` `- 적용: 파일 삭제`          |
+
+- 새 화면 `src/pages/notice.html` 을 만들고 `[신규 추가]` 카드로 적어 보세요.
+- `src/pages/login.html` 을 지우고 `[삭제]` 카드로 적어 보세요.
+- 초안을 **비워 둔 채** 릴리스하면 커밋 제목이 자동으로 릴리즈 노트가 됩니다 — 커밋 메시지를 잘 써야 하는 이유.
+
+## 연습 3 — 일부러 틀려 보기 (검증이 막아 주는지)
+
+`## [신규추가]`(띄어쓰기 빠짐), `- 대상` 줄 빠뜨리기, 없는 파일 경로 쓰기 → `git push` 가 막히고 이유가 출력됩니다.
+`npm run verify` 로 push 전에 미리 확인할 수 있습니다.
+
+## 연습 4 — 충돌 풀기
+
+1. main 의 릴리스 후 work 에 main 을 가져오지 않은 채로 다시 초안을 쓰고 main 에 머지해 본다.
+2. `RELEASE_NOTES_DRAFT.md` 충돌이 나면 **내가 새로 쓴 카드만 남기고** 저장 → `git add` → `git commit`.
+
+## 올리기 전에 결과 미리 보기 (로컬)
+
+```bash
+npm run preview:release
+node scripts/serve.mjs .preview/repo/src                 # 릴리즈 노트가 붙은 퍼블리싱 인덱스
+node scripts/serve.mjs .preview/frontend-handoff/src     # 전달본
+```
+
+저장소 파일은 바뀌지 않습니다(`.preview/` 는 git 에 올라가지 않음).
+
+## 파일 안내
+
+| 경로                                    | 내용                                                    | 손으로 고치나? |
+| --------------------------------------- | ------------------------------------------------------- | -------------- |
+| `src/pages/*.html`                      | 연습용 화면                                             | ✅             |
+| `RELEASE_NOTES_DRAFT.md`                | 다음 릴리스 노트 초안                                   | ✅             |
+| `src/content/*.generated.json`          | 버전 · 릴리즈 노트 (Actions 가 생성)                    | ❌             |
+| `src/constants/site.js` / `handoff/site.js` | 퍼블리싱 값 / 전달본에서 바꿔 끼울 서비스 값        | 가끔           |
+| `.github/workflows/release-main.yml`    | main 릴리스 자동화                                      | ❌             |
+| `scripts/`                              | 검증 · 버전 · 릴리즈 노트 · handoff 생성                 | ❌             |
+
+자세한 규칙은 [docs/GIT_CONVENTION.md](docs/GIT_CONVENTION.md).

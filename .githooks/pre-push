@@ -1,0 +1,3 @@
+#!/bin/sh
+# push 전에 검증한다 — 실패하면 push 가 막힌다(원본의 Husky pre-push → yarn verify 와 같은 역할).
+node scripts/verify.mjs

@@ -1,0 +1,76 @@
+// push 전 · main 릴리스 전에 도는 검증 — kibo-ktop 의 yarn verify 역할.
+// 기획자가 가장 자주 틀리는 RELEASE_NOTES_DRAFT.md 형식을 중점적으로 잡는다.
+import {existsSync, readFileSync, readdirSync} from 'node:fs'
+import {join} from 'node:path'
+import {HANDOFF_MODES, parseDraftChanges, stripComments} from './release-draft-parser.mjs'
+
+const errors = []
+const fail = (message) => errors.push(message)
+
+// 1) 생성 JSON 이 깨지지 않았는지
+for (const path of [
+    'src/content/version.generated.json',
+    'src/content/release-notes.generated.json',
+    'src/content/release-notes-archive.generated.json',
+]) {
+    try {
+        JSON.parse(readFileSync(path, 'utf8'))
+    } catch (error) {
+        fail(`${path} 가 올바른 JSON 이 아닙니다 — 생성 파일은 손으로 고치지 않습니다. (${error.message})`)
+    }
+}
+
+// 2) 릴리즈노트 초안 형식
+const draft = readFileSync('RELEASE_NOTES_DRAFT.md', 'utf8')
+if (!draft.startsWith('# 다음 릴리스 변경사항')) fail('RELEASE_NOTES_DRAFT.md 첫 줄은 "# 다음 릴리스 변경사항" 이어야 합니다.')
+
+const knownModes = Object.keys(HANDOFF_MODES).map((mode) => `[${mode}]`)
+let mode
+stripComments(draft)
+    .split('\n')
+    .forEach((rawLine, index) => {
+        const line = rawLine.trim()
+        const where = `RELEASE_NOTES_DRAFT.md (주석 제외 ${index + 1}번째 줄) "${line}"`
+        if (/^#\s+작업:/.test(line)) {
+            mode = undefined
+            return
+        }
+        if (/^#\s/.test(line) && line !== '# 다음 릴리스 변경사항') fail(`${where} — 작업 묶음은 "# 작업: 이름" 형식이어야 합니다.`)
+        if (/^##\s/.test(line)) {
+            const label = line.replace(/^##\s+/, '')
+            if (!knownModes.includes(label)) fail(`${where} — 구분자는 ${knownModes.join(' · ')} 중 하나여야 합니다(띄어쓰기 · 대괄호 확인).`)
+            mode = label
+        }
+        if (/^###\s/.test(line) && mode === undefined) fail(`${where} — ### 카드 제목 위에 ## [구분자] 가 먼저 있어야 합니다.`)
+        if (/^-\s/.test(line) && mode !== undefined && !/^-\s+[^:]+:\s*\S/.test(line)) fail(`${where} — 카드 안의 줄은 "- 라벨: 내용" 형식이어야 합니다.`)
+    })
+
+for (const change of parseDraftChanges(draft)) {
+    if (typeof change !== 'object' || change.type !== 'handoff') continue
+    if (!change.details.some(({label}) => label === '대상')) fail(`카드 "${change.title}" 에 "- 대상: 파일 경로" 가 없습니다.`)
+    for (const {label, value} of change.details) {
+        if (label !== '대상') continue
+        // 삭제 카드는 이미 지운 파일을 가리키므로 존재 검사를 하지 않는다.
+        for (const target of value.split(/\s*[,·]\s*/)) {
+            if (change.mode !== 'delete' && target && !existsSync(target)) fail(`카드 "${change.title}" 의 대상 "${target}" 이 저장소에 없습니다.`)
+        }
+    }
+}
+
+// 3) handoff 가 바꿔 끼울 자리가 남아 있는지
+if (!/\/\/ \[퍼블리싱 전용 시작\][\s\S]*\/\/ \[퍼블리싱 전용 끝\]/.test(readFileSync('src/constants/site.js', 'utf8'))) {
+    fail('src/constants/site.js 의 [퍼블리싱 전용 시작] ~ [퍼블리싱 전용 끝] 표식이 사라졌습니다 — handoff 빌드가 실패합니다.')
+}
+
+// 4) 화면 HTML 기본 검사
+for (const file of readdirSync('src/pages').filter((name) => name.endsWith('.html'))) {
+    const html = readFileSync(join('src/pages', file), 'utf8')
+    if (!/<html lang="ko">/.test(html)) fail(`src/pages/${file} — <html lang="ko"> 가 필요합니다.`)
+    if (!/<title>[^<]+<\/title>/.test(html)) fail(`src/pages/${file} — <title> 이 비어 있습니다.`)
+}
+
+if (errors.length > 0) {
+    console.error(`❌ 검증 실패 ${errors.length}건\n${errors.map((message) => `  - ${message}`).join('\n')}`)
+    process.exit(1)
+}
+console.log('✅ 검증 통과')
