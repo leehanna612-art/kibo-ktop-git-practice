@@ -1,11 +1,14 @@
 // push 전 · main 릴리스 전에 도는 검증 — kibo-ktop 의 yarn verify 역할.
-// 기획자가 가장 자주 틀리는 RELEASE_NOTES_DRAFT.md 형식을 중점적으로 잡는다.
+// RELEASE_NOTES_DRAFT.md 형식은 kibo-ktop 처럼 push 를 막지 않는다 — 틀린 카드는 릴리즈 노트에서 조용히 빠진다.
+// 대신 무엇이 빠질지 경고로만 알려 준다(⚠️ 줄). 막는 것은 생성 파일 · handoff 표식 · 화면 HTML 오류뿐이다.
 import {existsSync, readFileSync, readdirSync} from 'node:fs'
 import {join} from 'node:path'
 import {HANDOFF_MODES, parseDraftChanges, stripComments} from './release-draft-parser.mjs'
 
 const errors = []
 const fail = (message) => errors.push(message)
+const warnings = []
+const warn = (message) => warnings.push(message)
 
 // 1) 생성 JSON 이 깨지지 않았는지
 for (const path of [
@@ -22,7 +25,7 @@ for (const path of [
 
 // 2) 릴리즈노트 초안 형식
 const draft = readFileSync('RELEASE_NOTES_DRAFT.md', 'utf8')
-if (!draft.startsWith('# 다음 릴리스 변경사항')) fail('RELEASE_NOTES_DRAFT.md 첫 줄은 "# 다음 릴리스 변경사항" 이어야 합니다.')
+if (!draft.startsWith('# 다음 릴리스 변경사항')) warn('RELEASE_NOTES_DRAFT.md 첫 줄은 "# 다음 릴리스 변경사항" 이어야 합니다.')
 
 const knownModes = Object.keys(HANDOFF_MODES).map((mode) => `[${mode}]`)
 let mode
@@ -35,24 +38,24 @@ stripComments(draft)
             mode = undefined
             return
         }
-        if (/^#\s/.test(line) && line !== '# 다음 릴리스 변경사항') fail(`${where} — 작업 묶음은 "# 작업: 이름" 형식이어야 합니다.`)
+        if (/^#\s/.test(line) && line !== '# 다음 릴리스 변경사항') warn(`${where} — 작업 묶음은 "# 작업: 이름" 형식이어야 합니다.`)
         if (/^##\s/.test(line)) {
             const label = line.replace(/^##\s+/, '')
-            if (!knownModes.includes(label)) fail(`${where} — 구분자는 ${knownModes.join(' · ')} 중 하나여야 합니다(띄어쓰기 · 대괄호 확인).`)
+            if (!knownModes.includes(label)) warn(`${where} — 구분자는 ${knownModes.join(' · ')} 중 하나여야 합니다(띄어쓰기 · 대괄호 확인).`)
             mode = label
         }
-        if (/^###\s/.test(line) && mode === undefined) fail(`${where} — ### 카드 제목 위에 ## [구분자] 가 먼저 있어야 합니다.`)
-        if (/^-\s/.test(line) && mode !== undefined && !/^-\s+[^:]+:\s*\S/.test(line)) fail(`${where} — 카드 안의 줄은 "- 라벨: 내용" 형식이어야 합니다.`)
+        if (/^###\s/.test(line) && mode === undefined) warn(`${where} — ### 카드 제목 위에 ## [구분자] 가 먼저 있어야 합니다.`)
+        if (/^-\s/.test(line) && mode !== undefined && !/^-\s+[^:]+:\s*\S/.test(line)) warn(`${where} — 카드 안의 줄은 "- 라벨: 내용" 형식이어야 합니다.`)
     })
 
 for (const change of parseDraftChanges(draft)) {
     if (typeof change !== 'object' || change.type !== 'handoff') continue
-    if (!change.details.some(({label}) => label === '대상')) fail(`카드 "${change.title}" 에 "- 대상: 파일 경로" 가 없습니다.`)
+    if (!change.details.some(({label}) => label === '대상')) warn(`카드 "${change.title}" 에 "- 대상: 파일 경로" 가 없습니다.`)
     for (const {label, value} of change.details) {
         if (label !== '대상') continue
         // 삭제 카드는 이미 지운 파일을 가리키므로 존재 검사를 하지 않는다.
         for (const target of value.split(/\s*[,·]\s*/)) {
-            if (change.mode !== 'delete' && target && !existsSync(target)) fail(`카드 "${change.title}" 의 대상 "${target}" 이 저장소에 없습니다.`)
+            if (change.mode !== 'delete' && target && !existsSync(target)) warn(`카드 "${change.title}" 의 대상 "${target}" 이 저장소에 없습니다.`)
         }
     }
 }
@@ -71,6 +74,12 @@ for (const file of readdirSync('src/pages').filter((name) => name.endsWith('.htm
     const html = readFileSync(join('src/pages', file), 'utf8')
     if (!/<html lang="ko">/.test(html)) fail(`src/pages/${file} — <html lang="ko"> 가 필요합니다.`)
     if (!/<title>[^<]+<\/title>/.test(html)) fail(`src/pages/${file} — <title> 이 비어 있습니다.`)
+}
+
+if (warnings.length > 0) {
+    console.warn(
+        `⚠️  릴리즈 노트 초안 경고 ${warnings.length}건 — push 는 되지만, 이대로 main 에 올리면 해당 카드가 빠지거나 틀리게 보입니다.\n${warnings.map((message) => `  - ${message}`).join('\n')}`,
+    )
 }
 
 if (errors.length > 0) {
