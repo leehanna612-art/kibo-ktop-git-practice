@@ -58,8 +58,12 @@ for (const change of parseDraftChanges(draft)) {
 }
 
 // 3) handoff 가 바꿔 끼울 자리가 남아 있는지
-if (!/\/\/ \[퍼블리싱 전용 시작\][\s\S]*\/\/ \[퍼블리싱 전용 끝\]/.test(readFileSync('src/constants/site.js', 'utf8'))) {
+const siteSource = readFileSync('src/constants/site.js', 'utf8')
+const publishingBlock = /\/\/ \[퍼블리싱 전용 시작\][\s\S]*?\/\/ \[퍼블리싱 전용 끝\]\n/
+if (!publishingBlock.test(siteSource)) {
     fail('src/constants/site.js 의 [퍼블리싱 전용 시작] ~ [퍼블리싱 전용 끝] 표식이 사라졌습니다 — handoff 빌드가 실패합니다.')
+} else if (/퍼블리싱 전용/.test(siteSource.replace(publishingBlock, ''))) {
+    fail('src/constants/site.js — 표식 구간 밖에 "퍼블리싱 전용" 이라는 글자가 있으면 handoff 검사가 실패합니다.')
 }
 
 // 4) 화면 HTML 기본 검사

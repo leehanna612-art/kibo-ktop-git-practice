@@ -1,5 +1,5 @@
 // ─── 사이트 값 ────────────────────────────────────────────────────
-// frontend-handoff 를 만들 때 아래 [퍼블리싱 전용] 구간은 handoff/site.js 의 실제 서비스 값으로 바뀐다.
+// frontend-handoff 를 만들 때 아래 시작~끝 표식 사이 구간은 handoff/site.js 의 실제 서비스 값으로 바뀐다.
 // (kibo-ktop 의 src/constants/site.ts ↔ handoff/site.ts 와 같은 구조)
 
 // [퍼블리싱 전용 시작]
