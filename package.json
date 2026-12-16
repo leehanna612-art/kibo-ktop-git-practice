@@ -4,7 +4,7 @@
     "private": true,
     "description": "kibo-ktop 과 같은 깃플로우 · 릴리즈노트 · frontend-handoff 시스템을 연습하는 저장소",
     "scripts": {
-        "setup": "git config core.hooksPath .githooks",
+        "prepare": "git config core.hooksPath .githooks",
         "dev": "node scripts/serve.mjs src",
         "verify": "node scripts/verify.mjs",
         "release-notes": "node scripts/release-notes.mjs",
