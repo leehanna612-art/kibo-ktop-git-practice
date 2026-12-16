@@ -69,6 +69,15 @@ if (!publishingBlock.test(siteSource)) {
     fail('src/constants/site.js — 표식 구간 밖에 "퍼블리싱 전용" 이라는 글자가 있으면 handoff 검사가 실패합니다.')
 }
 
+// 3-1) 원본 전용 구간 표식이 짝을 이루는지 — 짝이 깨지면 handoff 빌드가 실패한다.
+for (const path of ['src/index.html', 'src/component-guide/index.html']) {
+    const html = readFileSync(path, 'utf8')
+    if (!/<!-- \[원본 전용 시작\] -->[\s\S]*?<!-- \[원본 전용 끝\] -->/.test(html)) {
+        fail(`${path} — <!-- [원본 전용 시작] --> ~ <!-- [원본 전용 끝] --> 표식이 깨졌습니다.`)
+    }
+}
+if (!existsSync('src/images/og/service-og-image.svg')) fail('src/images/og/service-og-image.svg 가 없습니다 — handoff 공유 이미지로 전달되는 파일입니다.')
+
 // 4) 화면 HTML 기본 검사
 for (const file of readdirSync('src/pages').filter((name) => name.endsWith('.html'))) {
     const html = readFileSync(join('src/pages', file), 'utf8')
