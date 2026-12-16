@@ -31,11 +31,11 @@ kibo-ktop 과 같이 `frontend-handoff` 에는 **정해진 파일만** 전달됩
 | --- | --- | --- |
 | 전달 | `src/pages/*` · `src/component-guide/*` · `src/styles.css` · `src/content/*` | 그대로 |
 | 바뀌어 전달 | `src/index.html` (퍼블리싱 인덱스) | `/publishing-guide/` 로 이동, 루트는 빈 시작 화면 |
-| 바뀌어 전달 | `<!-- [원본 전용 시작] -->` ~ `<!-- [원본 전용 끝] -->` 구간 | 잘려 나감 |
+| 바뀌어 전달 | `<!-- [원본 전용 시작] -->` ~ `<!-- [원본 전용 끝] -->` 구간 | 전달되지 않음 |
 | 바뀌어 전달 | `src/constants/site.js` 의 `[퍼블리싱 전용]` 구간 | `handoff/site.js` 의 서비스 값으로 교체 |
 | 바뀌어 전달 | `src/images/og-image.svg` | `src/images/og/service-og-image.svg` 로 교체, `images/og/` 는 삭제 |
 | 바뀌어 전달 | `README.md` · `package.json` | 전달용으로 새로 만듦 (README 에 버전 이력) |
-| 전달 안 됨 | `src/publishing-tools/` | 원본 전용 작업 화면 |
+| 전달 안 됨 | `src/publishing-tools/` (작업 메모 — 연습용 예시) | 원본 전용 화면이 빠지는 것을 확인하는 연습용 |
 | 전달 안 됨 | `RELEASE_NOTES_DRAFT.md` · `.github` · `.githooks` · `docs` · `handoff` · `scripts`(serve · check-handoff 제외) | 원본 저장소 전용 |
 
 ## 처음 한 번
