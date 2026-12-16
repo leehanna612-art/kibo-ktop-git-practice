@@ -12,25 +12,44 @@
             <h1>퍼블리싱 인덱스</h1>
             <p class="muted">현재 버전 <span class="version" id="current-version">-</span></p>
 
-            <h2>화면 목록</h2>
+            <h2>화면 목록 <span class="handoff-tag is-in">frontend-handoff 전달</span></h2>
+            <p class="muted">아래 화면은 모두 frontend-handoff 로 개발자에게 전달됩니다. 릴리즈 카드는 이 화면들의 변경만 씁니다.</p>
             <table>
                 <thead>
-                    <tr><th>화면</th><th>경로</th></tr>
+                    <tr><th>화면</th><th>경로</th><th>frontend-handoff</th></tr>
                 </thead>
                 <tbody>
-                    <tr><td>메인</td><td><a href="/pages/main.html">/pages/main.html</a></td></tr>
-                    <tr><td>로그인</td><td><a href="/pages/login.html">/pages/login.html</a></td></tr>
-                    <tr><td>컴포넌트 가이드</td><td><a href="/component-guide/">/component-guide/</a></td></tr>
+                    <tr><td>메인</td><td><a href="/pages/main.html">/pages/main.html</a></td><td><span class="badge badge-success">전달</span></td></tr>
+                    <tr><td>로그인</td><td><a href="/pages/login.html">/pages/login.html</a></td><td><span class="badge badge-success">전달</span></td></tr>
+                    <tr><td>컴포넌트 가이드</td><td><a href="/component-guide/">/component-guide/</a></td><td><span class="badge badge-success">전달</span> <span class="muted">퍼블리셔용 안내 상자는 전달되지 않음</span></td></tr>
                 </tbody>
             </table>
 
             <!-- [원본 전용 시작] -->
-            <h2>작업 도구 (원본 저장소 전용)</h2>
-            <p><a href="/publishing-tools/print-check.html">인쇄 확인 화면</a> · 이 구간은 frontend-handoff 에서 지워집니다.</p>
+            <section class="origin-only">
+                <p class="origin-only-label"><span class="badge badge-error">frontend-handoff 전달 안 됨</span> 원본 저장소 전용 — 이 상자는 frontend-handoff 에 전달되지 않습니다.</p>
+                <h2>작업 도구 <span class="handoff-tag is-out">frontend-handoff 전달 안 됨</span></h2>
+                <p><strong>전달되지 않는 것은 릴리즈 카드에 쓰지 않습니다.</strong> <span class="muted">퍼블리셔만 쓰는 화면 · 파일이라 개발자가 받을 수 없습니다.</span></p>
+                <table>
+                    <thead>
+                        <tr><th>무엇</th><th>경로</th><th>용도</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>작업 메모 (연습용 예시)</td><td><a href="/publishing-tools/work-memo.html">/publishing-tools/work-memo.html</a></td><td>frontend-handoff 에 전달되지 않는 것을 확인하는 연습용 화면</td></tr>
+                        <tr><td>이 상자</td><td><code>src/index.html</code> 의 원본 전용 구간</td><td>파일은 전달되지만 이 구간은 전달되지 않음</td></tr>
+                        <tr><td>릴리즈 노트 초안</td><td><code>RELEASE_NOTES_DRAFT.md</code></td><td>카드를 쓰는 곳 — 결과(릴리즈 노트)만 전달됨</td></tr>
+                        <tr><td>자동화 · 문서</td><td><code>.github</code> · <code>.githooks</code> · <code>docs</code> · <code>handoff</code> · <code>scripts</code></td><td>릴리스 · 검증 · handoff 생성용</td></tr>
+                    </tbody>
+                </table>
+            </section>
             <!-- [원본 전용 끝] -->
 
-            <h2>릴리즈 노트</h2>
-            <div id="release-notes"><p class="muted">불러오는 중…</p></div>
+            <h2 id="release-notes-title">버전 업데이트 <span class="handoff-tag is-in">frontend-handoff 전달</span></h2>
+            <ul class="section-desc">
+                <li>버전별 주요 개선 사항과 변경 내용을 최신순으로 안내합니다.</li>
+                <li>최근 30개 버전만 표시합니다. 첫 버전부터의 전체 기록은 <a href="/component-guide/release-archive.html">버전 업데이트 아카이브</a>에서 확인합니다.</li>
+            </ul>
+            <div id="release-notes" data-source="/content/release-notes.generated.json"><p class="muted">불러오는 중…</p></div>
         </main>
         <script type="module" src="/release-notes.js"></script>
     </body>

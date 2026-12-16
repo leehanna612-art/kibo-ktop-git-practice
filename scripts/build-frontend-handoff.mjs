@@ -45,7 +45,7 @@ const rewriteHandoffFile = (path, replacements) => {
     writeFileSync(filePath, rewritten)
 }
 
-// 2) 원본 저장소 전용 화면은 지운다(kibo-ktop 의 open-screen 경유 화면 · 상수 파일 삭제와 같은 자리).
+// 2) 원본 저장소 전용 화면(작업 메모 — 연습용 예시)은 지운다(kibo-ktop 의 open-screen 경유 화면 · 상수 파일 삭제와 같은 자리).
 rmSync(resolve(outputDirectory, 'src/publishing-tools'), {recursive: true, force: true})
 
 // 3) HTML 안의 [원본 전용 시작] ~ [원본 전용 끝] 구간을 잘라 낸다. 자리를 못 찾으면 멈춘다.
