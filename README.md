@@ -23,6 +23,21 @@ kibo-ktop 과 **같은 작업 시스템**(main/work 깃플로우 · 릴리즈 �
 | `main`             | 공유(릴리스)하는 곳. `work` 머지로만 갱신                | 머지만 / 릴리스 커밋은 봇 |
 | `frontend-handoff` | 개발자에게 넘기는 전달본. **직접 만들지 않음**           | GitHub Actions 봇        |
 
+## main 과 frontend-handoff 는 내용이 다르다
+
+kibo-ktop 과 같이 `frontend-handoff` 에는 **정해진 파일만** 전달됩니다. 릴리즈 카드는 **전달되는 파일의 변경만** 씁니다.
+
+| 구분 | 경로 | frontend-handoff 에서 |
+| --- | --- | --- |
+| 전달 | `src/pages/*` · `src/component-guide/*` · `src/styles.css` · `src/content/*` | 그대로 |
+| 바뀌어 전달 | `src/index.html` (퍼블리싱 인덱스) | `/publishing-guide/` 로 이동, 루트는 빈 시작 화면 |
+| 바뀌어 전달 | `<!-- [원본 전용 시작] -->` ~ `<!-- [원본 전용 끝] -->` 구간 | 잘려 나감 |
+| 바뀌어 전달 | `src/constants/site.js` 의 `[퍼블리싱 전용]` 구간 | `handoff/site.js` 의 서비스 값으로 교체 |
+| 바뀌어 전달 | `src/images/og-image.svg` | `src/images/og/service-og-image.svg` 로 교체, `images/og/` 는 삭제 |
+| 바뀌어 전달 | `README.md` · `package.json` | 전달용으로 새로 만듦 (README 에 버전 이력) |
+| 전달 안 됨 | `src/publishing-tools/` | 원본 전용 작업 화면 |
+| 전달 안 됨 | `RELEASE_NOTES_DRAFT.md` · `.github` · `.githooks` · `docs` · `handoff` · `scripts`(serve · check-handoff 제외) | 원본 저장소 전용 |
+
 ## 처음 한 번
 
 ```bash

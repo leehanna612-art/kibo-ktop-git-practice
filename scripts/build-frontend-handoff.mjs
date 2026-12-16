@@ -21,21 +21,55 @@ const copy = (source, destination = source) => {
 rmSync(outputDirectory, {recursive: true, force: true})
 mkdirSync(outputDirectory, {recursive: true})
 
-// 1) 전달할 파일만 복사 — 릴리즈노트 초안 · 워크플로 · 원본 전용 스크립트는 전달하지 않는다.
+// 1) 전달할 파일만 복사 — 이 목록에 없는 것은 전달되지 않는다(kibo-ktop 과 같은 방식).
+//    안 가는 것: .github · .githooks · docs · handoff · README.md(전달용으로 새로 씀) · RELEASE_NOTES_DRAFT.md
+//              · package.json(전달용으로 새로 씀) · scripts 의 원본 전용 스크립트(검증 · 릴리즈 노트 · handoff 생성 · 미리보기)
 for (const path of ['.gitignore', 'src', 'scripts/serve.mjs', 'scripts/check-handoff.mjs']) copy(path)
-rmSync(resolve(outputDirectory, 'src/content/release-notes-archive.generated.json'), {force: true})
 
-// 2) 사이트 값의 퍼블리싱 전용 구간을 handoff/site.js 의 서비스 값으로 바꾼다. 자리를 못 찾으면 멈춘다.
-const sitePath = resolve(outputDirectory, 'src/constants/site.js')
-const site = readFileSync(sitePath, 'utf8')
-const replacedSite = site.replace(
-    /\/\/ \[퍼블리싱 전용 시작\][\s\S]*?\/\/ \[퍼블리싱 전용 끝\]\n/,
-    readFileSync(resolve(repositoryRoot, 'handoff/site.js'), 'utf8'),
-)
-if (replacedSite === site) throw new Error('handoff 에서 바꿀 자리를 찾지 못했습니다: 사이트 설정의 퍼블리싱 전용 구간')
-writeFileSync(sitePath, replacedSite)
+const copyRequiredHandoffAsset = (source, destination) => {
+    const sourcePath = resolve(repositoryRoot, source)
+    if (!existsSync(sourcePath)) throw new Error(`handoff 전용 파일이 없습니다: ${source}`)
+    cpSync(sourcePath, resolve(outputDirectory, destination), {recursive: true})
+}
+const replaceRequired = (source, pattern, replacement, label) => {
+    const replaced = source.replace(pattern, replacement)
+    if (replaced === source) throw new Error(`handoff 에서 바꿀 자리를 찾지 못했습니다: ${label}`)
+    return replaced
+}
+const rewriteHandoffFile = (path, replacements) => {
+    const filePath = resolve(outputDirectory, path)
+    const rewritten = replacements.reduce(
+        (source, [pattern, replacement, label]) => replaceRequired(source, pattern, replacement, label),
+        readFileSync(filePath, 'utf8'),
+    )
+    writeFileSync(filePath, rewritten)
+}
 
-// 3) 퍼블리싱 인덱스는 /publishing-guide 로 옮기고, 루트는 서비스 메인으로 바꿀 빈 시작 화면으로 둔다.
+// 2) 원본 저장소 전용 화면은 지운다(kibo-ktop 의 open-screen 경유 화면 · 상수 파일 삭제와 같은 자리).
+rmSync(resolve(outputDirectory, 'src/publishing-tools'), {recursive: true, force: true})
+
+// 3) HTML 안의 [원본 전용 시작] ~ [원본 전용 끝] 구간을 잘라 낸다. 자리를 못 찾으면 멈춘다.
+const ORIGIN_ONLY_BLOCK = /\n[ \t]*<!-- \[원본 전용 시작\] -->[\s\S]*?<!-- \[원본 전용 끝\] -->/
+for (const path of ['src/index.html', 'src/component-guide/index.html']) {
+    rewriteHandoffFile(path, [[ORIGIN_ONLY_BLOCK, '', `${path} 의 원본 전용 구간`]])
+}
+
+// 4) 사이트 값의 퍼블리싱 전용 구간을 handoff/site.js 의 서비스 값으로 바꾼다.
+rewriteHandoffFile('src/constants/site.js', [
+    [
+        /\/\/ \[퍼블리싱 전용 시작\][\s\S]*?\/\/ \[퍼블리싱 전용 끝\]\n/,
+        readFileSync(resolve(repositoryRoot, 'handoff/site.js'), 'utf8'),
+        '사이트 설정의 퍼블리싱 전용 구간',
+    ],
+])
+
+// 5) 공유 이미지 — 원본의 og-image 는 퍼블리싱 가이드용이라 전달하지 않고, 서비스 이미지를 같은 이름으로 넣는다.
+//    원본 위치(images/og/)는 지워 전달본에는 images/og-image.svg 한 장만 남긴다(kibo-ktop 의 public/og-image.png 와 같음).
+rmSync(resolve(outputDirectory, 'src/images/og-image.svg'), {force: true})
+copyRequiredHandoffAsset('src/images/og/service-og-image.svg', 'src/images/og-image.svg')
+rmSync(resolve(outputDirectory, 'src/images/og'), {recursive: true, force: true})
+
+// 6) 퍼블리싱 인덱스는 /publishing-guide 로 옮기고, 루트는 서비스 메인으로 바꿀 빈 시작 화면으로 둔다.
 mkdirSync(resolve(outputDirectory, 'src/publishing-guide'), {recursive: true})
 cpSync(resolve(outputDirectory, 'src/index.html'), resolve(outputDirectory, 'src/publishing-guide/index.html'))
 writeFileSync(
@@ -60,7 +94,7 @@ writeFileSync(
 `,
 )
 
-// 4) package.json — 버전은 이번 릴리스 버전
+// 7) package.json — 버전은 이번 릴리스 버전
 const {version: releaseTag} = JSON.parse(readFileSync(resolve(repositoryRoot, 'src/content/version.generated.json'), 'utf8'))
 const releaseVersion = String(releaseTag).replace(/^v/, '')
 writeFileSync(
@@ -77,7 +111,7 @@ writeFileSync(
     )}\n`,
 )
 
-// 5) README — 이전 전달본 README 의 버전 이력 표를 이어 붙인다(최신이 위).
+// 8) README — 이전 전달본 README 의 버전 이력 표를 이어 붙인다(최신이 위).
 const sourceCommit = process.env.HANDOFF_SOURCE_COMMIT ?? 'local'
 const sourceBranch = process.env.HANDOFF_SOURCE_BRANCH ?? 'local'
 const generatedAt = process.env.HANDOFF_GENERATED_AT ?? new Date().toISOString()
