@@ -33,3 +33,21 @@ frontend-handoff에 실제 전달되는 파일의 변경만 작성하세요.
 컴포넌트 가이드 페이지는 `[페이지 제목](/component-guide/경로)`, 서비스 화면은 `[화면 이름](/pages/경로)` 형식으로 작성하면 새 창 링크로 표시됩니다.
 릴리스 성공 후 내용은 자동으로 비워집니다.
 -->
+
+- 카드는 작업할 순서대로 나열했습니다.
+
+# 작업: 버전 업데이트 표 — 스크롤 영역 없애기
+
+- 작업 성격: 스타일 / 검토: 가볍게 — 표 안 가로 스크롤까지 없애 스크롤 영역이 없음, 서비스 화면 영향 없음
+- 확인 화면: 퍼블리싱 인덱스(/publishing-guide/) 버전 업데이트 표
+
+## [Diff 확인]
+
+### [스타일] 버전 업데이트 표 가로 스크롤 삭제
+
+- 대상: src/styles.css
+- 변경:
+    - .release-table 의 overflow-x: auto 삭제
+    - .release-table table 의 min-width 672 삭제
+- 결과: 버전 업데이트 표 안에 스크롤 영역 없음(세로 · 가로 모두), 페이지와 함께 내려감
+- 커밋: [변경사항 보기](https://github.com/yhwalee0418/kibo-ktop-git-practice/commit/98a799f2b855d0765cb439f76ac6a56fc7adbca6)
