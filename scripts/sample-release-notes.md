@@ -8,7 +8,7 @@
 - 대상: src/pages/main.html
 - 변경: 첫 화면 안내 문구 교체
 - 결과: '환영합니다' → '기술평가를 시작해 보세요'
-- 커밋: [변경사항 보기](https://github.com/{organization}/kibo-ktop-git-practice/commit/{commit-hash})
+- 커밋: [변경사항 보기](https://github.com/yhwalee0418/kibo-ktop-git-practice/commit/{commit-hash})
 
 # 작업: 퍼블리싱 인덱스 정리 · 로그인 화면 교체
 - 작업 성격: 화면 정리 / 검토: 보통 — 인덱스 교체, 예전 로그인 화면 삭제

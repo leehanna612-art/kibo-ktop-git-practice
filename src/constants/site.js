@@ -8,4 +8,4 @@ export const SITE_NAME = '연습용 퍼블리싱 가이드'
 export const SITE_ALLOW_INDEXING = false // 퍼블리싱 가이드는 검색 수집 거부
 // [퍼블리싱 전용 끝]
 
-export const REPOSITORY_URL = 'https://github.com/{organization}/kibo-ktop-git-practice'
+export const REPOSITORY_URL = 'https://github.com/yhwalee0418/kibo-ktop-git-practice'
