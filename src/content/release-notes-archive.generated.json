@@ -1,6 +1,92 @@
 {
     "releases": [
         {
+            "version": "v0.0.6",
+            "releasedAt": "2026-12-16",
+            "changes": [
+                "카드는 작업할 순서대로 나열했습니다.",
+                {
+                    "type": "group",
+                    "title": "버전 업데이트 — 지난 버전도 카드로 · 접어서 표시"
+                },
+                "작업 성격: 문서 / 검토: 가볍게 — 퍼블리싱 인덱스 버전 업데이트 표만 바뀜, 서비스 화면 영향 없음",
+                "확인 화면: 퍼블리싱 인덱스(/publishing-guide/) 버전 업데이트 표 · [버전 업데이트 아카이브](/component-guide/release-archive.html)",
+                {
+                    "type": "handoff",
+                    "mode": "overwrite",
+                    "title": "[문서] 지난 버전(v0.0.1~v0.0.5) 릴리즈 노트를 카드로 다시 작성",
+                    "details": [
+                        {
+                            "label": "대상",
+                            "value": "src/content/release-notes.generated.json\nsrc/content/release-notes-archive.generated.json"
+                        },
+                        {
+                            "label": "적용",
+                            "value": "지정한 파일만 교체"
+                        },
+                        {
+                            "label": "내용",
+                            "value": "커밋 제목만 있던 지난 릴리스를 작업 · 검토 배지 · 카드 · 커밋 링크 형식으로 옮김"
+                        },
+                        {
+                            "label": "커밋",
+                            "value": "[변경사항 보기](https://github.com/yhwalee0418/kibo-ktop-git-practice/commit/c1e0ff797831fcd723cadb578ba187d51d2bb9e2)"
+                        }
+                    ]
+                },
+                {
+                    "type": "handoff",
+                    "mode": "diff",
+                    "title": "[스타일] 접힌 지난 버전 줄 스타일 추가",
+                    "details": [
+                        {
+                            "label": "대상",
+                            "value": "src/styles.css"
+                        },
+                        {
+                            "label": "변경",
+                            "value": ".release-collapse 추가(펼침 ▸/▾ 표시 · 키보드 포커스 테두리)"
+                        },
+                        {
+                            "label": "결과",
+                            "value": "서비스 화면 모양은 그대로"
+                        },
+                        {
+                            "label": "커밋",
+                            "value": "[변경사항 보기](https://github.com/yhwalee0418/kibo-ktop-git-practice/commit/ee5f8fa2bb08bcf92d74f965bdd0f7263330c870)"
+                        }
+                    ]
+                },
+                {
+                    "type": "handoff",
+                    "mode": "overwrite",
+                    "title": "[문서] 최신 버전만 펼치고 지난 버전은 접기",
+                    "details": [
+                        {
+                            "label": "대상",
+                            "value": "src/release-notes.js"
+                        },
+                        {
+                            "label": "적용",
+                            "value": "지정한 파일만 교체"
+                        },
+                        {
+                            "label": "함께 작업",
+                            "value": "위 styles.css 와 한 번에 적용"
+                        },
+                        {
+                            "label": "내용",
+                            "value": "최신 버전은 카드를 펼쳐 보이고, 지난 버전은 작업 이름 · 카드 수만 보이게 접음(눌러서 펼침)"
+                        },
+                        {
+                            "label": "커밋",
+                            "value": "[변경사항 보기](https://github.com/yhwalee0418/kibo-ktop-git-practice/commit/ee5f8fa2bb08bcf92d74f965bdd0f7263330c870)"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
             "version": "v0.0.5",
             "releasedAt": "2026-12-16",
             "changes": [
