@@ -50,9 +50,18 @@ stripComments(draft)
         if (/^-\s/.test(line) && mode !== undefined && !/^-\s+[^:]+:/.test(line)) warn(`${where} — 카드 안의 줄은 "- 라벨: 내용" 형식이어야 합니다.`)
     })
 
+// 릴리즈 노트 화면에서 새 창 링크가 되는 주소 — src/release-notes.js 의 INTERNAL_LINK_PATTERN 과 같다.
+const INTERNAL_LINK = /\[[^\]]+\]\(\/(?:component-guide|pages|publishing-guide)\/[^)\s]*\)/
 for (const change of parseDraftChanges(draft)) {
     if (typeof change !== 'object' || change.type !== 'handoff') continue
     if (!change.details.some(({label}) => label === '대상')) warn(`카드 "${change.title}" 에 "- 대상: 파일 경로" 가 없습니다.`)
+    // 카드마다 커밋 링크와 관련 화면 링크를 단다 — 개발자가 카드에서 바로 변경사항과 화면을 열어 보게 한다.
+    const detail = (labels) => change.details.find(({label}) => labels.includes(label))?.value ?? ''
+    if (!/\]\(https:\/\/github\.com\/[^)\s]+\/commit\/[0-9a-f]{7,40}\)/.test(detail(['커밋'])))
+        warn(`카드 "${change.title}" 에 "- 커밋: [변경사항 보기](https://github.com/…/commit/<커밋 값>)" 링크가 없습니다.`)
+    const screenLabel = change.mode === 'delete' ? '영향 화면' : '확인 화면'
+    if (!INTERNAL_LINK.test(detail(['확인 화면', '영향 화면'])))
+        warn(`카드 "${change.title}" 에 "- ${screenLabel}: [화면 이름](/pages/…)" 링크가 없습니다.`)
     for (const {label, value} of change.details) {
         if (label !== '대상') continue
         // 삭제 카드는 이미 지운 파일을 가리키므로 존재 검사를 하지 않는다.
