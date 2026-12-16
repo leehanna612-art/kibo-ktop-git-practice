@@ -141,3 +141,27 @@
     .wf-prompt { flex-direction: column; align-items: stretch; font-size: 16px; }
     .wf-prompt button { align-self: flex-end; }
 }
+
+/* kibo-ktop 과 다른 점 */
+.wf-diff { margin: 0 0 24px; padding: 22px 24px; border-radius: 14px; background: #f5f3ff; border: 1px solid #ddd6fe; scroll-margin-top: 24px; }
+.wf-diff h2 { margin: 0 0 4px; font-size: 18px; }
+.wf-diff > p { margin: 0 0 14px; color: #4b5563; font-size: 15px; }
+.wf-diff table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; font-size: 14px; }
+.wf-diff th, .wf-diff td { padding: 10px 12px; border-bottom: 1px solid #ede9fe; text-align: left; vertical-align: top; }
+.wf-diff thead th { background: #ede9fe; color: #4c1d95; font-size: 12px; }
+.wf-diff tbody th { width: 22%; font-weight: 700; }
+.wf-diff tbody th a { display: block; font-weight: 400; font-size: 12px; }
+.wf-diff tbody td:last-child { font-weight: 600; color: #4c1d95; }
+.wf-diff tr:last-child > * { border-bottom: 0; }
+.wf-nav .is-diff { margin-bottom: 8px; }
+.wf-nav .is-diff a b { background: #ede9fe; color: #6d28d9; }
+@media (max-width: 900px) {
+    .wf-diff { padding: 18px 14px; }
+    .wf-diff thead { display: none; }
+    .wf-diff tr { display: block; padding: 10px 12px; border-bottom: 1px solid #ede9fe; }
+    .wf-diff tbody th, .wf-diff td { display: block; width: auto; padding: 2px 0; border: 0; }
+    .wf-diff td:nth-of-type(1)::before { content: '연습: '; color: var(--muted); font-weight: 400; }
+    .wf-diff td:nth-of-type(2)::before { content: 'kibo-ktop: '; color: var(--muted); font-weight: 400; }
+    .wf-diff td:nth-of-type(3)::before { content: '→ '; }
+    .wf-nav .is-diff { margin-bottom: 0; }
+}
