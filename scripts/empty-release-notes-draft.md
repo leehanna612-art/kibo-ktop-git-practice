@@ -16,6 +16,7 @@ frontend-handoff에 실제 전달되는 파일의 변경만 작성하세요.
 - 대상: src/pages/main.html
 - 변경: 첫 화면 안내 문구 교체
 - 결과: '환영합니다' → '기술평가를 시작해 보세요'
+- 확인 화면: [메인](/pages/main.html)
 - 커밋: [변경사항 보기](https://github.com/{organization}/{repository}/commit/{commit-hash})
 
 ## [신규 추가]
@@ -23,13 +24,18 @@ frontend-handoff에 실제 전달되는 파일의 변경만 작성하세요.
 ### 공지사항 화면
 - 대상: src/pages/notice.html
 - 적용: 신규 파일 추가
+- 확인 화면: [공지사항](/pages/notice.html)
+- 커밋: [변경사항 보기](https://github.com/{organization}/{repository}/commit/{commit-hash})
 
 ## [덮어쓰기]
 
 ### 퍼블리싱 인덱스
 - 대상: src/index.html
 - 적용: 지정한 파일만 교체
+- 확인 화면: [퍼블리싱 인덱스](/publishing-guide/)
+- 커밋: [변경사항 보기](https://github.com/{organization}/{repository}/commit/{commit-hash})
 
-컴포넌트 가이드 페이지는 `[페이지 제목](/component-guide/경로)`, 서비스 화면은 `[화면 이름](/pages/경로)` 형식으로 작성하면 새 창 링크로 표시됩니다.
+카드마다 마지막 두 줄에 화면 링크(- 확인 화면, [삭제]는 - 영향 화면)와 - 커밋 링크를 붙입니다.
+컴포넌트 가이드 페이지는 `[페이지 제목](/component-guide/경로)`, 서비스 화면은 `[화면 이름](/pages/경로)` 형식, 퍼블리싱 인덱스는 `[퍼블리싱 인덱스](/publishing-guide/)`로 작성하면 새 창 링크로 표시됩니다.
 릴리스 성공 후 내용은 자동으로 비워집니다.
 -->
