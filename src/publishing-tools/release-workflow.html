@@ -5,145 +5,288 @@
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>작업 흐름 연습 — 작업부터 main 머지까지 | 연습 저장소</title>
         <link rel="stylesheet" href="/styles.css" />
+        <link rel="stylesheet" href="/publishing-tools/release-workflow.css" />
     </head>
-    <body>
-        <main class="flow">
-            <p><span class="badge badge-error">frontend-handoff 전달 안 됨</span></p>
-            <h1>작업 흐름 연습 — 작업부터 main 머지까지</h1>
-            <p>
-                kibo-ktop 에서 작업을 마친 뒤 Claude Code 와 주고받는 순서를 그대로 연습합니다. 각 단계의
-                <strong>말풍선 문장을 Claude Code 에 그대로 입력</strong>하고, 아래 <strong>확인할 것</strong>을 직접 봅니다. 명령어는 Claude 가
-                실행하므로 외우지 않아도 됩니다(참고용으로 적어 둠).
-            </p>
-
-            <nav class="card flow-map" aria-label="단계 한눈에 보기">
-                <ol>
-                    <li><a href="#step-1">작업</a></li>
-                    <li><a href="#step-2">릴리즈 노트 + 미리보기</a></li>
-                    <li><a href="#step-3">미리보기 지우기</a></li>
-                    <li><a href="#step-4">커밋 · 푸시</a></li>
-                    <li><a href="#step-5">최종 확인</a></li>
-                    <li><a href="#step-6">main 머지</a></li>
+    <body class="wf">
+        <header class="wf-hero">
+            <div class="wf-wrap">
+                <p class="wf-out">frontend-handoff 전달 안 됨 · 퍼블리셔 작업 도구</p>
+                <h1>작업 흐름 연습</h1>
+                <p class="wf-lead">작업을 마친 뒤 <strong>main 에 머지하기까지</strong>, kibo-ktop 에서 Claude Code 와 주고받는 순서 그대로 연습합니다.</p>
+                <ol class="wf-howto">
+                    <li><span class="wf-chip prompt-chip">프롬프트</span><span>를 <strong>복사</strong>해서 Claude Code 에 붙여 넣습니다.</span></li>
+                    <li><span class="wf-chip check-chip">확인할 것</span><span>을 직접 보고 체크합니다.</span></li>
+                    <li><span class="wf-chip git-chip">git status</span><span>가 그림과 같은지 봅니다.</span></li>
                 </ol>
-                <p class="muted">처음이면 먼저 <a href="#step-0">준비</a>, 실수했을 때는 <a href="#fix">미리보기를 지우지 않고 푸시했을 때</a>.</p>
+            </div>
+        </header>
+
+        <div class="wf-wrap wf-layout">
+            <nav class="wf-nav" aria-label="단계">
+                <p class="wf-nav-title">단계</p>
+                <ol>
+                    <li><a href="#step-0"><b>0</b>준비</a></li>
+                    <li><a href="#step-1"><b>1</b>작업</a></li>
+                    <li><a href="#step-2"><b>2</b>릴리즈 노트 + 프리뷰</a></li>
+                    <li><a href="#step-3"><b>3</b>작업 파일 ↔ 카드 1:1</a></li>
+                    <li><a href="#step-4"><b>4</b>프리뷰 지우기</a></li>
+                    <li><a href="#step-5"><b>5</b>커밋 · 푸시</a></li>
+                    <li><a href="#step-6"><b>6</b>최종 확인</a></li>
+                    <li><a href="#step-7"><b>7</b>main 머지</a></li>
+                    <li class="is-fix"><a href="#fix"><b>!</b>프리뷰를 안 지우고 푸시했을 때</a></li>
+                </ol>
+                <p class="wf-progress"><span><b id="progress">0 / 0</b> 체크함</span><button type="button" id="reset">처음부터</button></p>
             </nav>
 
-            <section class="card flow-step" id="step-0">
-                <h2><span class="step-no">0</span>준비</h2>
-                <p class="prompt">work 브랜치를 최신으로 맞추고 3000 포트로 화면 띄워 줘</p>
-                <h3>확인할 것</h3>
-                <ul class="check">
-                    <li>브라우저에 http://localhost:3000 퍼블리싱 인덱스가 뜬다.</li>
-                    <li>지금 브랜치가 <code>work</code> 이고, <code>git status</code> 에 바뀐 파일이 없다.</li>
-                </ul>
-                <p class="cmd">git switch work · git pull · npm run dev</p>
-            </section>
+            <main class="wf-main">
+                <section class="wf-step" id="step-0">
+                    <header><b class="wf-no">0</b><div><h2>준비</h2><p>work 브랜치를 최신으로 맞추고 화면을 띄웁니다. 처음 한 번, 또는 오랜만에 할 때.</p></div></header>
+                    <p class="wf-prompt"><span>work 브랜치를 최신으로 맞추고 3000 포트로 화면 띄워 줘</span></p>
+                    <div class="wf-grid">
+                        <div class="wf-check">
+                            <h3>확인할 것</h3>
+                            <label><input type="checkbox" /><span>브라우저에 http://localhost:3000 퍼블리싱 인덱스가 뜬다</span></label>
+                            <label><input type="checkbox" /><span>지금 브랜치가 <code>work</code> 다</span></label>
+                        </div>
+                        <div class="wf-git">
+                            <h3>git status</h3>
+                            <p class="git-clean">바뀐 파일 없음</p>
+                        </div>
+                    </div>
+                    <details class="wf-cmd"><summary>실행되는 명령</summary><code>git switch work</code><code>git pull</code><code>npm run dev</code></details>
+                </section>
 
-            <section class="card flow-step" id="step-1">
-                <h2><span class="step-no">1</span>작업</h2>
-                <p class="prompt">메인 화면 안내 문구를 '○○○'로 바꿔 줘. 커밋 · 푸시는 하지 마</p>
-                <h3>확인할 것</h3>
-                <ul class="check">
-                    <li>화면을 새로고침하면 바뀐 문구가 보인다(<a href="/pages/main.html" target="_blank" rel="noopener">메인 ↗</a>).</li>
-                    <li><code>git status</code> 에 내가 고친 파일만 있다(예: <code>src/pages/main.html</code>).</li>
-                </ul>
-            </section>
+                <section class="wf-step" id="step-1">
+                    <header><b class="wf-no">1</b><div><h2>작업</h2><p>화면을 고칩니다. 아직 커밋 · 푸시는 하지 않습니다.</p></div></header>
+                    <p class="wf-prompt"><span>메인 화면 안내 문구를 '○○○'로 바꿔 줘. 커밋 · 푸시는 하지 마</span></p>
+                    <div class="wf-grid">
+                        <div class="wf-check">
+                            <h3>확인할 것</h3>
+                            <label><input type="checkbox" /><span>새로고침하면 바뀐 문구가 보인다 (<a href="/pages/main.html" target="_blank" rel="noopener">메인 ↗</a>)</span></label>
+                        </div>
+                        <div class="wf-git">
+                            <h3>git status</h3>
+                            <p class="git-file mine"><code>src/pages/main.html</code><span>내 작업</span></p>
+                        </div>
+                    </div>
+                </section>
 
-            <section class="card flow-step" id="step-2">
-                <h2><span class="step-no">2</span>릴리즈 노트 작성 + 미리보기</h2>
-                <p class="prompt">커밋 푸시하지 말고 릴리즈 노트 작성하고 프리뷰 화면 보여 줘</p>
-                <p>Claude 가 <code>RELEASE_NOTES_DRAFT.md</code> 에 카드를 쓰고 미리보기를 만듭니다. 퍼블리싱 인덱스의 <a href="/#release-notes-title">버전 업데이트</a> 표 맨 위에 <strong>다음 버전 줄</strong>로 내 카드가 보입니다. 릴리스된 줄과 똑같이 보이지만 아직 릴리스 전입니다(kibo-ktop 도 같음).</p>
-                <h3>확인할 것</h3>
-                <ul class="check">
-                    <li>카드 제목 · 대상 파일 · 변경 · 결과가 내가 한 작업과 맞다.</li>
-                    <li>카드가 개발자가 적용할 순서대로 놓였다.</li>
-                    <li>확인 화면 링크를 눌러 맞는 화면이 열린다.</li>
-                    <li>링크는 <strong>확인 화면 · 커밋 줄에만</strong> 있다. 변경 · 결과 · 내용에는 작업 설명 글자만 들어간다.</li>
-                    <li>커밋 링크는 아직 비어 있다 — <strong>커밋 전이라 정상</strong>입니다. 4단계에서 채웁니다.</li>
-                </ul>
-                <div class="notice">
-                    <strong>이때 <code>git status</code> 에 내가 작업하지 않은 파일 2개가 보입니다.</strong>
-                    <code>src/content/release-notes.generated.json</code> · <code>src/content/release-notes-archive.generated.json</code> — 미리보기 결과입니다. 3단계에서 지웁니다.
-                </div>
-                <p>고칠 게 있으면 이렇게 말합니다.</p>
-                <p class="prompt">카드 제목을 '○○○'로 바꾸고 프리뷰 다시 보여 줘</p>
-                <p class="cmd">npm run preview → 화면 새로고침</p>
-            </section>
+                <section class="wf-step" id="step-2">
+                    <header><b class="wf-no">2</b><div><h2>릴리즈 노트 작성 + 프리뷰</h2><p>Claude 가 카드를 쓰고 프리뷰를 만듭니다. 버전 업데이트 표 맨 위에 <strong>다음 버전 줄</strong>로 내 카드가 보입니다.</p></div></header>
+                    <p class="wf-prompt"><span>커밋 푸시하지 말고 릴리즈 노트 작성하고 프리뷰 화면 보여 줘</span></p>
+                    <div class="wf-grid">
+                        <div class="wf-check">
+                            <h3>확인할 것 · <a href="/#release-notes-title" target="_blank" rel="noopener">버전 업데이트 표 ↗</a></h3>
+                            <label><input type="checkbox" /><span>카드의 대상 · 변경 · 결과가 내 작업과 맞다</span></label>
+                            <label><input type="checkbox" /><span>카드가 개발자가 적용할 순서대로 놓였다</span></label>
+                            <label><input type="checkbox" /><span>확인 화면 링크를 누르면 맞는 화면이 열린다</span></label>
+                            <label><input type="checkbox" /><span>링크는 확인 화면 · 커밋 줄에만 있다</span></label>
+                            <p class="wf-ok">커밋 링크가 비어 있는 건 정상입니다. 아직 커밋 전이라서요 — 5단계에서 채웁니다.</p>
+                        </div>
+                        <div class="wf-git">
+                            <h3>git status</h3>
+                            <p class="git-file mine"><code>src/pages/main.html</code><span>내 작업</span></p>
+                            <p class="git-file mine"><code>RELEASE_NOTES_DRAFT.md</code><span>카드</span></p>
+                            <p class="git-file preview"><code>src/content/release-notes.generated.json</code><span>프리뷰</span></p>
+                            <p class="git-file preview"><code>src/content/release-notes-archive.generated.json</code><span>프리뷰</span></p>
+                            <p class="git-note">노란 2개는 내가 작업한 게 아니라 <strong>프리뷰 결과</strong>입니다. 4단계에서 지웁니다.</p>
+                        </div>
+                    </div>
+                    <p class="wf-more">고칠 게 있으면</p>
+                    <p class="wf-prompt"><span>카드 제목을 '○○○'로 바꾸고 프리뷰 다시 보여 줘</span></p>
+                    <details class="wf-cmd"><summary>실행되는 명령</summary><code>npm run preview</code><span>→ 화면 새로고침</span></details>
+                </section>
 
-            <section class="card flow-step" id="step-3">
-                <h2><span class="step-no">3</span>릴리즈 노트 확정 → 미리보기 지우기</h2>
-                <p class="prompt">릴리즈 노트 확정. 프리뷰 때문에 생긴 변경은 지워 줘</p>
-                <h3>확인할 것</h3>
-                <ul class="check">
-                    <li><code>git status</code> 에 <strong>내가 작업한 파일과 <code>RELEASE_NOTES_DRAFT.md</code> 만</strong> 남았다.</li>
-                    <li>미리보기 결과 파일 2개가 목록에서 사라졌다.</li>
-                </ul>
-                <p class="cmd">npm run preview:clean</p>
-            </section>
+                <section class="wf-step" id="step-3">
+                    <header><b class="wf-no">3</b><div><h2>작업 파일 ↔ 릴리즈 카드 1:1 확인</h2><p>개발자에게 전달되는 작업 파일이 카드에 하나도 빠짐없이 들어갔는지 맞춰 봅니다.</p></div></header>
+                    <p class="wf-prompt"><span>작업한 파일이랑 릴리즈 카드가 1대1로 맞는지 체크해 줘. frontend-handoff 로 전달 안 되는 파일이랑 프리뷰 파일은 빼고</span></p>
+                    <div class="wf-why">
+                        <h3>왜 확인하나요?</h3>
+                        <p>work 에서는 <strong>전달되는 작업</strong>과 <strong>전달되지 않는 작업</strong>을 섞어서 합니다. 섞여 있으면 하나를 빠뜨리기 쉽고, <strong>카드에서 빠진 파일은 개발자가 모르고 지나갑니다.</strong></p>
+                        <div class="wf-compare">
+                            <div class="in">
+                                <h4>카드에 쓰는 것</h4>
+                                <p>frontend-handoff 로 전달되는 파일<span class="eg">서비스 화면 · 스타일 · 컴포넌트 가이드</span></p>
+                            </div>
+                            <div class="out">
+                                <h4>비교에서 빼는 것</h4>
+                                <p>전달 안 되는 파일<span class="eg">작업 도구 · 초안 · scripts · docs</span></p>
+                                <p>원본 전용 구간만 고친 파일<span class="eg">분홍 점선 상자 안</span></p>
+                                <p>프리뷰 결과<span class="eg">release-notes*.json</span></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="wf-grid">
+                        <div class="wf-check">
+                            <h3>확인할 것</h3>
+                            <label><input type="checkbox" /><span>마지막 줄이 <span class="res ok">✅ 1:1 로 맞습니다</span></span></label>
+                            <label><input type="checkbox" /><span>'비교에서 뺀 파일'이 정말 전달 안 되는 것들이다</span></label>
+                        </div>
+                        <div class="wf-git">
+                            <h3>❌ 가 나오면</h3>
+                            <p class="fix-row"><span class="res bad">❌ 작업했는데 카드가 없음</span>“빠진 파일 카드 추가하고 프리뷰 다시 보여 줘”</p>
+                            <p class="fix-row"><span class="res bad">❌ 카드에는 있는데 작업한 파일에 없음</span>대상 경로 오타 — “카드 대상 경로 고쳐 줘”</p>
+                        </div>
+                    </div>
+                    <details class="wf-cmd"><summary>실행되는 명령</summary><code>npm run check:cards</code></details>
+                </section>
 
-            <section class="card flow-step" id="step-4">
-                <h2><span class="step-no">4</span>커밋 · 푸시</h2>
-                <p class="prompt">커밋 푸시해 줘. 작업 커밋 먼저 하고, 그 커밋 링크를 카드에 넣어서 릴리즈 노트는 따로 커밋해 줘</p>
-                <p>kibo-ktop 과 같은 순서입니다. 카드마다 그 작업의 커밋 링크가 달려야 해서 작업을 먼저 커밋합니다.</p>
-                <ol class="sub">
-                    <li>작업 커밋 → push (예: <code>fix(main): 메인 화면 안내 문구 수정</code>)</li>
-                    <li>방금 커밋의 값으로 카드의 <code>- 커밋:</code> 링크를 채움</li>
-                    <li>카드 커밋 → push (<code>docs(release-notes): … 카드 추가 · 커밋 링크 연결</code>)</li>
-                </ol>
-                <h3>확인할 것</h3>
-                <ul class="check">
-                    <li>push 할 때 <code>❌</code> 가 나오지 않았다. <code>⚠️</code> 경고가 있으면 읽어 본다.</li>
-                    <li><code>git status</code> 가 깨끗하다.</li>
-                </ul>
-            </section>
+                <section class="wf-step" id="step-4">
+                    <header><b class="wf-no">4</b><div><h2>릴리즈 노트 확정 → 프리뷰 지우기</h2><p>커밋하기 전에 프리뷰 결과를 지웁니다. 남겨 두면 커밋에 섞여 들어갑니다.</p></div></header>
+                    <p class="wf-prompt"><span>릴리즈 노트 확정. 프리뷰 때문에 생긴 변경은 지워 줘</span></p>
+                    <div class="wf-grid">
+                        <div class="wf-check">
+                            <h3>확인할 것</h3>
+                            <label><input type="checkbox" /><span>노란 프리뷰 파일 2개가 사라졌다</span></label>
+                        </div>
+                        <div class="wf-git">
+                            <h3>git status</h3>
+                            <p class="git-file mine"><code>src/pages/main.html</code><span>내 작업</span></p>
+                            <p class="git-file mine"><code>RELEASE_NOTES_DRAFT.md</code><span>카드</span></p>
+                        </div>
+                    </div>
+                    <details class="wf-cmd"><summary>실행되는 명령</summary><code>npm run preview:clean</code></details>
+                </section>
 
-            <section class="card flow-step" id="step-5">
-                <h2><span class="step-no">5</span>최종 확인 — 커밋 링크 · 관련 화면</h2>
-                <p class="prompt">커밋 링크 잘 들어갔는지 최종 확인하게 프리뷰 화면 다시 보여 줘</p>
-                <h3>확인할 것</h3>
-                <ul class="check">
-                    <li>카드마다 <strong>커밋 링크</strong>가 있고, 누르면 GitHub 에서 <strong>그 카드의 변경</strong>이 열린다.</li>
-                    <li>카드마다 <strong>확인 화면 링크</strong>가 있고, 누르면 맞는 화면이 열린다.</li>
-                </ul>
-                <p>확인이 끝나면 미리보기를 다시 지웁니다. 이번에도 <code>git status</code> 에 파일 2개가 생겨 있습니다.</p>
-                <p class="prompt">확인 끝. 프리뷰 변경 지워 줘</p>
-                <p class="cmd">npm run preview → 확인 → npm run preview:clean</p>
-            </section>
+                <section class="wf-step" id="step-5">
+                    <header><b class="wf-no">5</b><div><h2>커밋 · 푸시</h2><p>카드마다 그 작업의 커밋 링크가 달려야 해서 <strong>작업을 먼저</strong> 커밋합니다.</p></div></header>
+                    <p class="wf-prompt"><span>커밋 푸시해 줘. 작업 커밋 먼저 하고, 그 커밋 링크를 카드에 넣어서 릴리즈 노트는 따로 커밋해 줘</span></p>
+                    <ol class="wf-order">
+                        <li><b>작업 커밋 → push</b><code>fix(main): 메인 화면 안내 문구 수정</code></li>
+                        <li><b>카드에 커밋 링크 채움</b><span>방금 커밋의 값으로 <code>- 커밋:</code> 줄을 채웁니다</span></li>
+                        <li><b>카드 커밋 → push</b><code>docs(release-notes): … 카드 추가 · 커밋 링크 연결</code></li>
+                    </ol>
+                    <div class="wf-grid">
+                        <div class="wf-check">
+                            <h3>확인할 것</h3>
+                            <label><input type="checkbox" /><span>push 할 때 <span class="res bad">❌</span> 가 나오지 않았다</span></label>
+                            <label><input type="checkbox" /><span><span class="res warn">⚠️</span> 경고가 있으면 읽어 봤다</span></label>
+                        </div>
+                        <div class="wf-git">
+                            <h3>git status</h3>
+                            <p class="git-clean">바뀐 파일 없음 (모두 커밋 · 푸시됨)</p>
+                        </div>
+                    </div>
+                </section>
 
-            <section class="card flow-step" id="step-6">
-                <h2><span class="step-no">6</span>work → main 머지</h2>
-                <p class="prompt">work 를 main 에 머지해 줘</p>
-                <p>Claude 가 <code>--no-ff</code> 로 머지해서 push 하면, GitHub Actions 가 버전 태그를 달고 릴리즈 노트를 확정한 뒤 frontend-handoff 를 만듭니다(20초 정도). 끝나면 main 을 work 로 다시 가져옵니다.</p>
-                <h3>확인할 것</h3>
-                <ul class="check">
-                    <li>GitHub Actions 의 <code>Release main</code> 이 초록색으로 끝났다.</li>
-                    <li>화면을 새로고침하면 현재 버전이 올라갔고, 버전 업데이트 표 맨 위에 내 카드가 <strong>새 버전</strong>으로 펼쳐져 있다.</li>
-                    <li><code>RELEASE_NOTES_DRAFT.md</code> 가 빈 양식으로 돌아갔다.</li>
-                </ul>
-                <p class="cmd">git switch main · git pull · git merge --no-ff work · git push origin main → (Actions) → git pull · git switch work · git merge main · git push</p>
-            </section>
+                <section class="wf-step" id="step-6">
+                    <header><b class="wf-no">6</b><div><h2>최종 확인 — 커밋 링크 · 관련 화면</h2><p>커밋한 뒤에 프리뷰를 한 번 더 보고, 링크가 제대로 걸렸는지 눌러 봅니다.</p></div></header>
+                    <p class="wf-prompt"><span>커밋 링크 잘 들어갔는지 최종 확인하게 프리뷰 화면 다시 보여 줘. 1대1 체크도 다시 해 줘</span></p>
+                    <div class="wf-grid">
+                        <div class="wf-check">
+                            <h3>확인할 것</h3>
+                            <label><input type="checkbox" /><span>커밋 링크를 누르면 GitHub 에서 <strong>그 카드의 변경</strong>이 열린다</span></label>
+                            <label><input type="checkbox" /><span>확인 화면 링크를 누르면 맞는 화면이 열린다</span></label>
+                            <label><input type="checkbox" /><span>1:1 체크가 그대로 <span class="res ok">✅</span> 다</span></label>
+                        </div>
+                        <div class="wf-git">
+                            <h3>git status</h3>
+                            <p class="git-file preview"><code>src/content/release-notes.generated.json</code><span>프리뷰</span></p>
+                            <p class="git-file preview"><code>src/content/release-notes-archive.generated.json</code><span>프리뷰</span></p>
+                            <p class="git-note">프리뷰를 다시 만들어서 또 생깁니다. 확인이 끝나면 아래처럼 지웁니다.</p>
+                        </div>
+                    </div>
+                    <p class="wf-more">확인이 끝나면</p>
+                    <p class="wf-prompt"><span>확인 끝. 프리뷰 변경 지워 줘</span></p>
+                    <details class="wf-cmd"><summary>실행되는 명령</summary><code>npm run preview</code><code>npm run check:cards</code><code>npm run preview:clean</code></details>
+                </section>
 
-            <section class="card flow-step fix" id="fix">
-                <h2>미리보기를 지우지 않고 커밋 · 푸시했을 때</h2>
-                <p>3단계나 5단계를 빠뜨리면 미리보기 결과가 커밋에 들어갑니다. 대부분은 push 할 때 아래처럼 <strong>막히면서</strong> 알려 줍니다.</p>
-                <p class="cmd">❌ 미리보기 결과가 커밋에 들어갔습니다 …</p>
-                <p>push 가 막혔든, 이미 GitHub 에 올라갔든 Claude Code 에 이렇게 말합니다.</p>
-                <p class="prompt">프리뷰 결과가 커밋에 들어갔어. 기록을 지우거나 강제 푸시하지 말고, main 기준으로 되돌리는 커밋을 만들어서 푸시해 줘</p>
-                <h3>확인할 것</h3>
-                <ul class="check">
-                    <li><code>chore(release-notes): 미리보기 결과 되돌림</code> 같은 커밋이 하나 더 생겼다.</li>
-                    <li>push 가 <code>❌</code> 없이 끝났고, <code>git status</code> 가 깨끗하다.</li>
-                    <li>화면을 새로고침하면 버전 업데이트 표 맨 위가 다시 지금 버전(현재 버전과 같은 번호)이다.</li>
-                </ul>
-                <p class="muted">
-                    “강제 푸시하지 말고”를 꼭 넣습니다 — 기록을 지우는 방법(<code>reset</code> · <code>push --force</code>)은 다른 사람의 작업까지 날릴 수 있습니다.
-                    main 까지 머지된 뒤에 알았다면: GitHub Actions 릴리스가 미리보기 줄을 자동으로 걸러 내므로 따로 할 일은 없습니다. 걱정되면
-                    “main 버전 업데이트에 프리뷰 줄이 남았는지 확인해 줘”라고 물어봅니다.
-                </p>
-                <p class="cmd">npm run preview:clean → git add src/content/release-notes*.json → git commit -m "chore(release-notes): 미리보기 결과 되돌림" → git push</p>
-            </section>
+                <section class="wf-step" id="step-7">
+                    <header><b class="wf-no">7</b><div><h2>work → main 머지</h2><p>main 에 올리면 GitHub Actions 가 버전을 달고 릴리즈 노트를 확정합니다(20초 정도).</p></div></header>
+                    <p class="wf-prompt"><span>work 를 main 에 머지해 줘</span></p>
+                    <div class="wf-grid">
+                        <div class="wf-check">
+                            <h3>확인할 것</h3>
+                            <label><input type="checkbox" /><span>GitHub Actions 의 <code>Release main</code> 이 초록색이다</span></label>
+                            <label><input type="checkbox" /><span>새로고침하면 현재 버전이 올라갔고, 표 맨 위에 내 카드가 새 버전으로 있다</span></label>
+                            <label><input type="checkbox" /><span><code>RELEASE_NOTES_DRAFT.md</code> 가 빈 양식으로 돌아갔다</span></label>
+                        </div>
+                        <div class="wf-git">
+                            <h3>git status</h3>
+                            <p class="git-clean">바뀐 파일 없음 · work 와 main 이 같음</p>
+                        </div>
+                    </div>
+                    <details class="wf-cmd"><summary>실행되는 명령</summary><code>git switch main</code><code>git pull</code><code>git merge --no-ff work</code><code>git push origin main</code><span>→ Actions 끝나면</span><code>git pull</code><code>git switch work</code><code>git merge main</code><code>git push</code></details>
+                </section>
 
-            <p><a href="/">← 퍼블리싱 인덱스로</a></p>
-        </main>
+                <section class="wf-step is-fix" id="fix">
+                    <header><b class="wf-no">!</b><div><h2>프리뷰를 안 지우고 커밋 · 푸시했을 때</h2><p>4단계나 6단계를 빠뜨리면 프리뷰 결과가 커밋에 들어갑니다. 대부분 push 할 때 막히면서 알려 줍니다.</p></div></header>
+                    <p class="wf-alert">❌ 미리보기 결과가 커밋에 들어갔습니다 …</p>
+                    <p class="wf-more">push 가 막혔든, 이미 올라갔든 이렇게 말합니다</p>
+                    <p class="wf-prompt"><span>프리뷰 결과가 커밋에 들어갔어. 기록을 지우거나 강제 푸시하지 말고, main 기준으로 되돌리는 커밋을 만들어서 푸시해 줘</span></p>
+                    <div class="wf-grid">
+                        <div class="wf-check">
+                            <h3>확인할 것</h3>
+                            <label><input type="checkbox" /><span><code>미리보기 결과 되돌림</code> 커밋이 하나 더 생겼다</span></label>
+                            <label><input type="checkbox" /><span>push 가 <span class="res bad">❌</span> 없이 끝났다</span></label>
+                        </div>
+                        <div class="wf-git">
+                            <h3>꼭 알아 둘 것</h3>
+                            <p class="git-note"><strong>“강제 푸시하지 말고”를 꼭 넣습니다.</strong> 기록을 지우는 방법은 다른 사람의 작업까지 날릴 수 있습니다.</p>
+                            <p class="git-note">main 까지 머지된 뒤에 알았다면, Actions 릴리스가 프리뷰 줄을 자동으로 걸러 내므로 따로 할 일은 없습니다.</p>
+                        </div>
+                    </div>
+                    <details class="wf-cmd"><summary>실행되는 명령</summary><code>npm run preview:clean</code><code>git add src/content/release-notes*.json</code><code>git commit -m "chore(release-notes): 미리보기 결과 되돌림"</code><code>git push</code></details>
+                </section>
+
+                <p class="wf-back"><a href="/">← 퍼블리싱 인덱스로</a></p>
+            </main>
+        </div>
+
+        <script type="module">
+            // 프롬프트 복사 버튼
+            for (const prompt of document.querySelectorAll('.wf-prompt')) {
+                const text = prompt.querySelector('span').textContent.trim()
+                const button = document.createElement('button')
+                button.type = 'button'
+                button.textContent = '복사'
+                button.setAttribute('aria-label', `프롬프트 복사: ${text}`)
+                button.addEventListener('click', async () => {
+                    await navigator.clipboard.writeText(text)
+                    button.textContent = '복사됨'
+                    setTimeout(() => (button.textContent = '복사'), 1500)
+                })
+                prompt.append(button)
+            }
+
+            // 체크 상태는 이 브라우저에만 저장한다
+            const KEY = 'release-workflow-checks'
+            const boxes = [...document.querySelectorAll('.wf-check input[type="checkbox"]')]
+            const saved = JSON.parse(localStorage.getItem(KEY) ?? '[]')
+            const progress = document.getElementById('progress')
+            const update = () => {
+                progress.textContent = `${boxes.filter((box) => box.checked).length} / ${boxes.length}`
+                localStorage.setItem(KEY, JSON.stringify(boxes.map((box) => box.checked)))
+                for (const step of document.querySelectorAll('.wf-step')) {
+                    const stepBoxes = [...step.querySelectorAll('.wf-check input')]
+                    const done = stepBoxes.length > 0 && stepBoxes.every((box) => box.checked)
+                    step.classList.toggle('is-done', done)
+                    document.querySelector(`.wf-nav a[href="#${step.id}"]`)?.classList.toggle('is-done', done)
+                }
+            }
+            boxes.forEach((box, index) => {
+                box.checked = Boolean(saved[index])
+                box.addEventListener('change', update)
+            })
+            document.getElementById('reset').addEventListener('click', () => {
+                boxes.forEach((box) => (box.checked = false))
+                update()
+            })
+            update()
+
+            // 지금 보고 있는 단계를 왼쪽 목록에 표시
+            const links = new Map([...document.querySelectorAll('.wf-nav a')].map((link) => [link.getAttribute('href').slice(1), link]))
+            const observer = new IntersectionObserver(
+                (entries) => {
+                    for (const entry of entries) {
+                        if (!entry.isIntersecting) continue
+                        links.forEach((link) => link.removeAttribute('aria-current'))
+                        links.get(entry.target.id)?.setAttribute('aria-current', 'step')
+                    }
+                },
+                {rootMargin: '-25% 0px -65% 0px'},
+            )
+            document.querySelectorAll('.wf-step').forEach((step) => observer.observe(step))
+        </script>
     </body>
 </html>
