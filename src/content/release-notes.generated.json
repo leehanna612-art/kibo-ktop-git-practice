@@ -26,7 +26,7 @@
                         },
                         {
                             "label": "내용",
-                            "value": "[퍼블리싱 인덱스](/publishing-guide/) 형식도 새 창 링크로 표시, 개발 서버에서 /publishing-guide/ 주소로 인덱스가 열림"
+                            "value": "퍼블리싱 인덱스 주소(/publishing-guide/)도 확인 화면 링크로 표시, 개발 서버에서 /publishing-guide/ 주소로 인덱스가 열림"
                         },
                         {
                             "label": "확인 화면",

@@ -9,6 +9,8 @@
         "verify": "node scripts/verify.mjs",
         "release-notes": "node scripts/release-notes.mjs",
         "frontend-handoff": "node scripts/build-frontend-handoff.mjs",
-        "preview:release": "node scripts/preview-release.mjs"
+        "preview": "node scripts/release-preview.mjs",
+        "preview:clean": "node scripts/release-preview.mjs --clean",
+        "preview:handoff": "node scripts/preview-release.mjs"
     }
 }
