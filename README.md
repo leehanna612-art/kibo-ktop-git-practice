@@ -110,7 +110,8 @@ npm run dev       # http://localhost:3000 에서 퍼블리싱 인덱스 · 릴�
 ## 올리기 전에 결과 미리 보기 (로컬)
 
 ```bash
-npm run preview:release
+npm run preview:release                                 # 지금 초안 그대로
+npm run preview:release -- --sample                     # 카드 종류별 예시를 붙여서
 node scripts/serve.mjs .preview/repo/src                 # 릴리즈 노트가 붙은 퍼블리싱 인덱스
 node scripts/serve.mjs .preview/frontend-handoff/src     # 전달본
 ```
