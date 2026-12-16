@@ -45,7 +45,9 @@ stripComments(draft)
             mode = label
         }
         if (/^###\s/.test(line) && mode === undefined) warn(`${where} — ### 카드 제목 위에 ## [구분자] 가 먼저 있어야 합니다.`)
-        if (/^-\s/.test(line) && mode !== undefined && !/^-\s+[^:]+:\s*\S/.test(line)) warn(`${where} — 카드 안의 줄은 "- 라벨: 내용" 형식이어야 합니다.`)
+        // 들여 쓴 줄(  - 값)은 바로 위 라벨의 값 목록이라 검사하지 않는다(kibo-ktop 의 '- 대상:' 아래 여러 경로 · '- 변경:' 아래 여러 줄).
+        if (/^\s{2,}-\s/.test(rawLine)) return
+        if (/^-\s/.test(line) && mode !== undefined && !/^-\s+[^:]+:/.test(line)) warn(`${where} — 카드 안의 줄은 "- 라벨: 내용" 형식이어야 합니다.`)
     })
 
 for (const change of parseDraftChanges(draft)) {
@@ -54,7 +56,7 @@ for (const change of parseDraftChanges(draft)) {
     for (const {label, value} of change.details) {
         if (label !== '대상') continue
         // 삭제 카드는 이미 지운 파일을 가리키므로 존재 검사를 하지 않는다.
-        for (const target of value.split(/\s*[,·]\s*/)) {
+        for (const target of value.split(/\s*[,·\n]\s*/)) {
             if (change.mode !== 'delete' && target && !existsSync(target)) warn(`카드 "${change.title}" 의 대상 "${target}" 이 저장소에 없습니다.`)
         }
     }
