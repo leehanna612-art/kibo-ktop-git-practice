@@ -165,3 +165,12 @@
     .wf-diff td:nth-of-type(3)::before { content: '→ '; }
     .wf-nav .is-diff { margin-bottom: 0; }
 }
+
+/* 7단계 깃 기록 모양 */
+.git-graph { margin: 12px 0 0; padding: 4px 0; border-left: 2px solid #f59e0b; }
+.git-graph p { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; padding: 4px 0 4px 16px; font-family: ui-monospace, monospace; font-size: 12px; color: #d1d5db; }
+.git-graph i { position: absolute; left: -6px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: #f59e0b; }
+.git-graph .ref { padding: 0 6px; border: 1px solid #b45309; border-radius: 4px; background: #451a03; color: #fbbf24; font-weight: 700; }
+.git-graph .tag { padding: 0 6px; border-radius: 4px; background: #312e81; color: #c7d2fe; font-weight: 700; }
+.git-graph em { font-style: normal; color: #9ca3af; }
+.git-graph b { color: #fff; }

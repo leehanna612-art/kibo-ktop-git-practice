@@ -9,9 +9,10 @@ kibo-ktop 의 `docs/GIT_CONVENTION.md` 와 같은 규칙입니다.
 | `main` | 공유하는 안정 브랜치          | 직접 커밋하지 않는다(`work` 머지로만 갱신) |
 | `work` | 작업 브랜치                   | 직접 커밋                                  |
 
-- 머지는 항상 `--no-ff` — 머지 커밋이 "언제 공유했는지"의 기록이 된다.
+- work → main 머지는 `git merge work` — Fast-forward 로 끝나 머지 커밋이 생기지 않는다(kibo-ktop 실제 작업과 같음).
+  기록이 한 줄로 이어지고, 릴리스마다 붙는 `chore(release)` 커밋 + 태그가 "언제 공유했는지"의 표시가 된다.
 - main push 후 Actions 가 만드는 `chore(release): vX.Y.Z` 커밋 + 태그가 공유 이력이다.
-- 릴리스 뒤에는 main 을 work 에 다시 머지해 둔다(봇 커밋 반영).
+- 릴리스 뒤에는 main 을 pull 하고 work 에 `git merge main` 으로 가져온다(봇 커밋 반영, 이것도 Fast-forward). 끝나면 main · work 가 같은 커밋을 가리킨다.
 - 훅을 건너뛰는 `git push --no-verify` 는 쓰지 않는다.
 
 ## 버전

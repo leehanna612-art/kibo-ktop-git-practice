@@ -207,7 +207,7 @@
                 </section>
 
                 <section class="wf-step" id="step-7">
-                    <header><b class="wf-no">7</b><div><h2>work → main 머지</h2><p>main 에 올리면 GitHub Actions 가 버전을 달고 릴리즈 노트를 확정합니다(20초 정도).</p></div></header>
+                    <header><b class="wf-no">7</b><div><h2>work → main 머지</h2><p>main 에 올리면 GitHub Actions 가 버전을 달고 릴리즈 노트를 확정합니다(20초 정도). 원격 main 에 <strong>봇의 릴리스 커밋이 하나 붙으므로</strong>, 끝나면 main 에서 받고 work 로도 가져옵니다.</p></div></header>
                     <p class="wf-prompt"><span>work 를 main 에 머지해 줘</span></p>
                     <div class="wf-grid">
                         <div class="wf-check">
@@ -215,13 +215,21 @@
                             <label><input type="checkbox" /><span>GitHub Actions 의 <code>Release main</code> 이 초록색이다</span></label>
                             <label><input type="checkbox" /><span>새로고침하면 현재 버전이 올라갔고, 표 맨 위에 내 카드가 새 버전으로 있다</span></label>
                             <label><input type="checkbox" /><span><code>RELEASE_NOTES_DRAFT.md</code> 가 빈 양식으로 돌아갔다</span></label>
+                            <label><input type="checkbox" /><span>깃 기록이 <strong>한 줄</strong>이고, 맨 위 <code>chore(release)</code> 커밋에 main · work · 버전 태그가 함께 붙어 있다</span></label>
                         </div>
                         <div class="wf-git">
                             <h3>git status</h3>
                             <p class="git-clean">바뀐 파일 없음 · work 와 main 이 같음</p>
+                            <div class="git-graph" aria-label="깃 기록 모양">
+                                <p><i></i><span class="ref">main</span><span class="ref">work</span><span class="tag">v0.1.3</span><b>chore(release): v0.1.3</b><em>봇</em></p>
+                                <p><i></i>docs(release-notes): … 카드 추가 · 커밋 링크 연결</p>
+                                <p><i></i>fix(main): 메인 화면 안내 문구 수정</p>
+                                <p><i></i><span class="tag">v0.1.2</span>chore(release): v0.1.2<em>봇</em></p>
+                            </div>
+                            <p class="git-note">머지는 <strong>Fast-forward</strong>(<code>git merge work</code>)라 “work 공유” 같은 머지 커밋이 생기지 않습니다. kibo-ktop 과 같은 한 줄 모양입니다.</p>
                         </div>
                     </div>
-                    <details class="wf-cmd"><summary>실행되는 명령</summary><code>git switch main</code><code>git pull</code><code>git merge --no-ff work</code><code>git push origin main</code><span>→ Actions 끝나면</span><code>git pull</code><code>git switch work</code><code>git merge main</code><code>git push</code></details>
+                    <details class="wf-cmd"><summary>실행되는 명령</summary><code>git switch main</code><code>git pull</code><code>git merge work</code><code>git push origin main</code><span>→ Actions 끝나면</span><code>git pull</code><code>git switch work</code><code>git merge main</code><code>git push</code></details>
                 </section>
 
                 <section class="wf-step is-fix" id="fix">

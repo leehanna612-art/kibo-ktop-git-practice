@@ -13,7 +13,7 @@ kibo-ktop 의 작업 흐름(work → main, 릴리즈 노트, frontend-handoff)�
 | "릴리즈 노트 확정, 프리뷰 변경 지워 줘" | `npm run preview:clean`. `git status` 에 작업 파일과 초안만 남았는지 보여 준다. |
 | "커밋 푸시해 줘" | 미리보기 결과가 남아 있으면 먼저 `npm run preview:clean`. 작업 파일을 카드 단위로 커밋 → push → `git log -1 --format=%H` 로 카드의 `- 커밋:` 링크를 채움 → `docs(release-notes): … 카드 추가 · 커밋 링크 연결` 로 초안만 커밋 → push. |
 | "커밋 링크 최종 확인하게 프리뷰 다시 보여 줘" | `npm run preview` → 화면을 보여 주고, 카드마다 커밋 링크와 확인 화면 링크가 있는지 함께 확인한다. `npm run check:cards` 도 다시 돌려 1:1 인지 알려 준다. 확인이 끝났다고 하면 `npm run preview:clean`. |
-| "work 를 main 에 머지해 줘" | 미리보기 결과가 남아 있지 않은지 확인 → `git switch main` → `git pull` → `git merge --no-ff work -m "chore: work 공유 (…)"` → `git push origin main` → Actions `Release main` 결과 확인 → `git pull` → `git switch work` → `git merge main` → `git push`. |
+| "work 를 main 에 머지해 줘" | 미리보기 결과가 남아 있지 않은지 확인 → `git switch main` → `git pull` → `git merge work`(kibo-ktop 실제 방식: Fast-forward, 머지 커밋 없음. `--no-ff` 쓰지 않는다. Fast-forward 가 안 되면 멈추고 사용자에게 알린다) → `git push origin main` → Actions `Release main` 결과 확인 → `git pull`(봇 릴리스 커밋 받기) → `git switch work` → `git merge main`(Fast-forward) → `git push`. 끝나면 main · work 가 같은 커밋이고 기록이 한 줄이다. |
 | "프리뷰 결과가 커밋에 들어갔어 …" | **reset · push --force 금지.** `npm run preview:clean` → `git add src/content/release-notes.generated.json src/content/release-notes-archive.generated.json` → `git commit -m "chore(release-notes): 미리보기 결과 되돌림"` → `git push`. |
 
 ## 지킬 것

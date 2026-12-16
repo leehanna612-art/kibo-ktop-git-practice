@@ -8,7 +8,7 @@ kibo-ktop 과 **같은 작업 시스템**(main/work 깃플로우 · 릴리즈 �
 ```
  work 에서 작업·커밋·push            main 에 머지·push                    GitHub Actions (자동)
  ───────────────────────        ──────────────────────        ─────────────────────────────────────────
- 화면 수정                      git merge --no-ff work          ① 검증 (scripts/verify.mjs)
+ 화면 수정                      git merge work (Fast-forward)   ① 검증 (scripts/verify.mjs)
  RELEASE_NOTES_DRAFT.md 작성 ─▶ git push origin main     ─▶     ② 다음 버전 계산 (v0.0.1 → v0.0.2 …)
  (push 때 검증 자동 실행)                                        ③ 릴리즈 노트 생성 + 초안 비우기
                                                                 ④ chore(release): vX.Y.Z 커밋 + 태그
@@ -110,7 +110,7 @@ kibo-ktop 에서 작업을 마친 뒤 Claude Code 와 주고받는 순서 그대
     ```bash
     git switch main
     git pull
-    git merge --no-ff work -m "chore: work 공유 (메인 문구 수정)"
+    git merge work            # Fast-forward — 머지 커밋 없이 main 이 work 위치로 따라감
     git push origin main
     git switch work
     ```
