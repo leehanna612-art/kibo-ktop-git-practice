@@ -1,4 +1,4 @@
-// 릴리스에 들어갈 변경사항을 모은다 — Actions 릴리스(release-notes.mjs)와 개발 서버의 '작업 중' 미리보기(serve.mjs --draft)가 함께 쓴다.
+// 릴리스에 들어갈 변경사항을 모은다 — Actions 릴리스(release-notes.mjs)와 다음 버전 계산(resolve-release-version.mjs)이 함께 쓴다.
 // 같은 함수를 쓰므로, 개발 서버에 보이는 '작업 중' 줄이 곧 main 에 머지했을 때 릴리즈 노트에 들어갈 내용이다.
 import {readFileSync} from 'node:fs'
 import {execFileSync} from 'node:child_process'
