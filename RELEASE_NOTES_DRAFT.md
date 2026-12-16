@@ -33,3 +33,40 @@ frontend-handoff에 실제 전달되는 파일의 변경만 작성하세요.
 컴포넌트 가이드 페이지는 `[페이지 제목](/component-guide/경로)`, 서비스 화면은 `[화면 이름](/pages/경로)` 형식으로 작성하면 새 창 링크로 표시됩니다.
 릴리스 성공 후 내용은 자동으로 비워집니다.
 -->
+
+- 카드는 작업할 순서대로 나열했습니다.
+
+# 작업: 버전 업데이트 — 지난 버전도 카드로 · 접어서 표시
+
+- 작업 성격: 문서 / 검토: 가볍게 — 퍼블리싱 인덱스 버전 업데이트 표만 바뀜, 서비스 화면 영향 없음
+- 확인 화면: 퍼블리싱 인덱스(/publishing-guide/) 버전 업데이트 표 · [버전 업데이트 아카이브](/component-guide/release-archive.html)
+
+## [덮어쓰기]
+
+### [문서] 지난 버전(v0.0.1~v0.0.5) 릴리즈 노트를 카드로 다시 작성
+
+- 대상:
+  - src/content/release-notes.generated.json
+  - src/content/release-notes-archive.generated.json
+- 적용: 지정한 파일만 교체
+- 내용: 커밋 제목만 있던 지난 릴리스를 작업 · 검토 배지 · 카드 · 커밋 링크 형식으로 옮김
+- 커밋: [변경사항 보기](https://github.com/yhwalee0418/kibo-ktop-git-practice/commit/c1e0ff797831fcd723cadb578ba187d51d2bb9e2)
+
+## [Diff 확인]
+
+### [스타일] 접힌 지난 버전 줄 스타일 추가
+
+- 대상: src/styles.css
+- 변경: .release-collapse 추가(펼침 ▸/▾ 표시 · 키보드 포커스 테두리)
+- 결과: 서비스 화면 모양은 그대로
+- 커밋: [변경사항 보기](https://github.com/yhwalee0418/kibo-ktop-git-practice/commit/ee5f8fa2bb08bcf92d74f965bdd0f7263330c870)
+
+## [덮어쓰기]
+
+### [문서] 최신 버전만 펼치고 지난 버전은 접기
+
+- 대상: src/release-notes.js
+- 적용: 지정한 파일만 교체
+- 함께 작업: 위 styles.css 와 한 번에 적용
+- 내용: 최신 버전은 카드를 펼쳐 보이고, 지난 버전은 작업 이름 · 카드 수만 보이게 접음(눌러서 펼침)
+- 커밋: [변경사항 보기](https://github.com/yhwalee0418/kibo-ktop-git-practice/commit/ee5f8fa2bb08bcf92d74f965bdd0f7263330c870)
