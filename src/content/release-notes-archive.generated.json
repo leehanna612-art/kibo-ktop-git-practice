@@ -1,6 +1,46 @@
 {
     "releases": [
         {
+            "version": "v0.0.1",
+            "releasedAt": "2026-12-23",
+            "changes": [
+                "카드는 작업할 순서대로 나열했습니다.",
+                {
+                    "type": "group",
+                    "title": "메인 화면 — 안내 문구 수정"
+                },
+                "작업 성격: 문구 수정 / 검토: 가볍게 — 메인 첫 문장 한 줄만 바뀜, 레이아웃 영향 없음",
+                "확인 화면: [메인](/pages/main.html)",
+                {
+                    "type": "handoff",
+                    "mode": "diff",
+                    "title": "메인 화면 안내 문구 수정",
+                    "details": [
+                        {
+                            "label": "대상",
+                            "value": "src/pages/main.html"
+                        },
+                        {
+                            "label": "변경",
+                            "value": "제목 아래 안내 문구 교체"
+                        },
+                        {
+                            "label": "결과",
+                            "value": "'환영합니다. 기업의 기술력을 한눈에 확인하세요.' → 'K-TechON - 개방형 기술평가 플랫폼을 소개합니다'"
+                        },
+                        {
+                            "label": "확인 화면",
+                            "value": "[메인](/pages/main.html)"
+                        },
+                        {
+                            "label": "커밋",
+                            "value": "[변경사항 보기](https://github.com/leehanna612-art/kibo-ktop-git-practice/commit/98044a0f1a266f8f551cefbf499ee972694582ed)"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
             "version": "v0.1.5",
             "releasedAt": "2026-12-16",
             "changes": [
@@ -845,154 +885,6 @@
                         {
                             "label": "커밋",
                             "value": "[변경사항 보기](https://github.com/yhwalee0418/kibo-ktop-git-practice/commit/17a032986ba1ea635f374e3702962b31a5d1b106)"
-                        }
-                    ]
-                }
-            ]
-        },
-        {
-            "version": "v0.0.1",
-            "releasedAt": "2026-12-16",
-            "changes": [
-                "카드는 작업할 순서대로 나열했습니다.",
-                {
-                    "type": "group",
-                    "title": "연습 저장소 첫 전달 — 서비스 화면 2개 · 퍼블리싱 인덱스"
-                },
-                "작업 성격: 첫 전달 · 화면 추가 / 검토: 보통 — 전달본의 첫 버전, 모든 파일을 새로 추가",
-                "확인 화면: [메인](/pages/main.html) · [로그인](/pages/login.html)",
-                {
-                    "type": "handoff",
-                    "mode": "new",
-                    "title": "[스타일] 공통 스타일",
-                    "details": [
-                        {
-                            "label": "대상",
-                            "value": "src/styles.css"
-                        },
-                        {
-                            "label": "적용",
-                            "value": "신규 파일 추가"
-                        },
-                        {
-                            "label": "내용",
-                            "value": "색 · 글자 · 카드 · 표 공통 스타일"
-                        },
-                        {
-                            "label": "확인 화면",
-                            "value": "[메인](/pages/main.html) · [로그인](/pages/login.html)"
-                        },
-                        {
-                            "label": "커밋",
-                            "value": "[변경사항 보기](https://github.com/yhwalee0418/kibo-ktop-git-practice/commit/e212beabd91ad11056921c949c93f4197f57b7c5)"
-                        }
-                    ]
-                },
-                {
-                    "type": "handoff",
-                    "mode": "new",
-                    "title": "사이트 값",
-                    "details": [
-                        {
-                            "label": "대상",
-                            "value": "src/constants/site.js"
-                        },
-                        {
-                            "label": "적용",
-                            "value": "신규 파일 추가"
-                        },
-                        {
-                            "label": "내용",
-                            "value": "서비스 이름 · 주소 · 검색 수집 허용 값 — 배포 전 [프론트엔드 연동] 주석의 SITE_URL 을 실제 주소로 교체"
-                        },
-                        {
-                            "label": "확인 화면",
-                            "value": "[메인](/pages/main.html) · [로그인](/pages/login.html)"
-                        },
-                        {
-                            "label": "커밋",
-                            "value": "[변경사항 보기](https://github.com/yhwalee0418/kibo-ktop-git-practice/commit/5906ea4f5514b1a5078db6fa4055996d60a098bc)"
-                        }
-                    ]
-                },
-                {
-                    "type": "handoff",
-                    "mode": "new",
-                    "title": "메인 화면",
-                    "details": [
-                        {
-                            "label": "대상",
-                            "value": "src/pages/main.html"
-                        },
-                        {
-                            "label": "적용",
-                            "value": "신규 파일 추가"
-                        },
-                        {
-                            "label": "함께 작업",
-                            "value": "위 styles.css 와 한 번에 적용"
-                        },
-                        {
-                            "label": "확인 화면",
-                            "value": "[메인](/pages/main.html)"
-                        },
-                        {
-                            "label": "커밋",
-                            "value": "[변경사항 보기](https://github.com/yhwalee0418/kibo-ktop-git-practice/commit/e212beabd91ad11056921c949c93f4197f57b7c5)"
-                        }
-                    ]
-                },
-                {
-                    "type": "handoff",
-                    "mode": "new",
-                    "title": "로그인 화면",
-                    "details": [
-                        {
-                            "label": "대상",
-                            "value": "src/pages/login.html"
-                        },
-                        {
-                            "label": "적용",
-                            "value": "신규 파일 추가"
-                        },
-                        {
-                            "label": "함께 작업",
-                            "value": "위 styles.css 와 한 번에 적용"
-                        },
-                        {
-                            "label": "확인 화면",
-                            "value": "[로그인](/pages/login.html)"
-                        },
-                        {
-                            "label": "커밋",
-                            "value": "[변경사항 보기](https://github.com/yhwalee0418/kibo-ktop-git-practice/commit/e212beabd91ad11056921c949c93f4197f57b7c5)"
-                        }
-                    ]
-                },
-                {
-                    "type": "handoff",
-                    "mode": "overwrite",
-                    "title": "[문서] 퍼블리싱 인덱스",
-                    "details": [
-                        {
-                            "label": "대상",
-                            "value": "src/index.html\nsrc/release-notes.js"
-                        },
-                        {
-                            "label": "적용",
-                            "value": "지정한 파일만 교체"
-                        },
-                        {
-                            "label": "내용",
-                            "value": "화면 목록 · 현재 버전 · 릴리즈 노트 표시"
-                        },
-                        {
-                            "label": "확인 화면",
-                            "value": "[퍼블리싱 인덱스](/publishing-guide/)"
-                        },
-                        {
-                            "label": "커밋",
-                            "value": "[변경사항 보기](https://github.com/yhwalee0418/kibo-ktop-git-practice/commit/e212beabd91ad11056921c949c93f4197f57b7c5)"
                         }
                     ]
                 }
