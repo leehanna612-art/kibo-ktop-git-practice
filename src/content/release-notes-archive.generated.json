@@ -1,6 +1,13 @@
 {
     "releases": [
         {
+            "version": "v0.1.7",
+            "releasedAt": "2026-12-23",
+            "changes": [
+                "버전 번호 v0.0.1 → v0.1.6 정정 · 예전 v0.0.1 기록 복원"
+            ]
+        },
+        {
             "version": "v0.1.6",
             "releasedAt": "2026-12-23",
             "changes": [
